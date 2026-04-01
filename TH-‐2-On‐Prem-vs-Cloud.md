@@ -15,7 +15,7 @@ So, if you run servers, storage, and networking equipment in your company buildi
 - **High cost**: You must buy servers, storage, and networking upfront.
 - **Maintenance burden**: Your IT team must handle updates, repairs, and security.
 - **Limited scalability**: Expanding capacity means buying more hardware.
--** Slower innovation**: Harder to adopt new technologies quickly compared to cloud.
+
 
 ## Cloud
 
