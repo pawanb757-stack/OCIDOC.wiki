@@ -9,7 +9,6 @@ So, if you run servers, storage, and networking equipment in your company buildi
 - **Full control**: You own and manage all hardware and software.
 - **Data privacy**: Sensitive information stays within your company.
 - **Customization**: You can tailor systems exactly to your needs.
-- **No internet dependency**: Systems can run even if internet is down.
 
 ## Disadvantages of On-Premises
 - **High cost**: You must buy servers, storage, and networking upfront.
