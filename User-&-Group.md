@@ -19,9 +19,9 @@ A Group is a collection of users who have the same access permissions.
 
 Example:
 
-Developers Group → Ram, Shyam
+Developers Group → ABC, XYZ
 
-Admin Group → Sita, Mohan
+Admin Group → DEF, pqr
 
  Instead of giving permission to each user, we assign permissions to the group.
 
