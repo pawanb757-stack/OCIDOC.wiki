@@ -5,7 +5,8 @@ compartment is a logical segregation of services within oracle cloud infrastruct
 ## Example :Think of a college:
 
  College = Tenancy
- Departments (IT, HR, Finance) = Compartments
- Computers/Files = Resources
+ Departments= (IT, HR, Finance) 
+ Compartments= Computers/Files = Resources
+ 
 
  Each department has its own resources and access control.
