@@ -24,4 +24,6 @@ Developers Group → ABC, XYZ
 Admin Group → DEF, pqr
 
  Instead of giving permission to each user, we assign permissions to the group.
-
+Step 1: Go to Identity & Security section and look for domains
+<img width="1895" height="823" alt="image" src="https://github.com/user-attachments/assets/d206e084-8a74-4651-a006-b62daa71401b" />
+Step 2: Click on domain, which is root compartment
