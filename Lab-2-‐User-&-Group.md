@@ -42,11 +42,7 @@ Admin Group → DEF, pqr
 <img width="1901" height="782" alt="image" src="https://github.com/user-attachments/assets/e554c37a-b7ca-4ffe-b1d2-e28674a9f6c9" />
 <img width="1897" height="526" alt="image" src="https://github.com/user-attachments/assets/41633909-cf74-4d81-a61f-8a485244f3a0" />
 
-add User to Group
-1. Go back to your new User's profile page.
-2. Scroll down to Groups under the "Resources" section.
-3. Click Add user to groups.
-<img width="1568" height="500" alt="image" src="https://github.com/user-attachments/assets/c17aba5e-38e7-481d-96b6-20ebcf4eafee" />
+
 
 
 
