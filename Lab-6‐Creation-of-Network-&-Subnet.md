@@ -28,5 +28,7 @@ Step 7 :- Now click on Next and Hit on Create
 
 Step 8 :- View the Details along with subnet
 <img width="1843" height="783" alt="image" src="https://github.com/user-attachments/assets/096eb01c-a784-4539-8ddf-87365ddfd6c4" />
+<img width="1887" height="733" alt="image" src="https://github.com/user-attachments/assets/6ddf366d-b88a-4166-9637-5464271542cd" />
+
 
 
