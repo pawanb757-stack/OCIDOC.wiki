@@ -58,5 +58,10 @@ Review Click Create.
 
 Once it turns RUNNING (green icon), your instance is live!
 <img width="1463" height="800" alt="image" src="https://github.com/user-attachments/assets/cb025ed3-8599-4ee7-9ce4-0440df6beffc" />
+# Lemon_Server is Deleted
+# New instance create
+<img width="1867" height="823" alt="image" src="https://github.com/user-attachments/assets/c2b2daaa-107c-4d5e-8767-8911d698b7bf" />
+<img width="1878" height="778" alt="image" src="https://github.com/user-attachments/assets/64be17ba-3b01-4f08-af7a-145dc8c951a5" />
+
 
 
