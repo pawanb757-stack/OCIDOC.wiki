@@ -125,7 +125,7 @@ Copy the Attach Command and execute it on the server.
 <img width="728" height="514" alt="image" src="https://github.com/user-attachments/assets/47b4c4a0-d43f-49fc-8869-dba80259b4fd" />
 <img width="803" height="330" alt="image" src="https://github.com/user-attachments/assets/2c205472-c6e6-419d-b699-cda65ca44fa8" />
 <img width="732" height="258" alt="image" src="https://github.com/user-attachments/assets/4a48fa4f-6710-4340-853c-9a8d6235a611" />
-<img width="948" height="682" alt="image" src="https://github.com/user-attachments/assets/8c251834-db7d-4b4c-a4da-45499e59a16f" />
+
 <img width="442" height="45" alt="image" src="https://github.com/user-attachments/assets/0dfd830a-250e-4722-9932-4f6e369ba9c1" />
 <img width="798" height="290" alt="image" src="https://github.com/user-attachments/assets/dbf156ad-aa7e-4949-94b8-b1e5d7cda7fe" />
 
