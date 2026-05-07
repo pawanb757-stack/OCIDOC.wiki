@@ -92,42 +92,136 @@ Attachment type should be iSCSI, and Access type Read/Write
 <img width="1500" height="792" alt="image" src="https://github.com/user-attachments/assets/f51e5b25-cb5c-4ea7-a0c6-ff6a1083c358" />
 Select the instance in which this block volume needs to be attached. Then hit Attach
 <img width="1527" height="817" alt="image" src="https://github.com/user-attachments/assets/8db85e7c-4b5b-4ab5-8828-00ee09480a9a" />
-<img width="1873" height="738" alt="image" src="https://github.com/user-attachments/assets/8083c9d3-fa25-4e06-87a8-7b04a08fc83e" />
+<img width="1897" height="917" alt="image" src="https://github.com/user-attachments/assets/082e8d71-8935-4c0c-a3aa-403dbea4c3cf" />
 
 **Now, Will login into putty and check the block volume**
 
-<img width="828" height="537" alt="image" src="https://github.com/user-attachments/assets/01f61f00-8e9f-4809-80bf-2340dbfb1ef3" />
-<img width="857" height="496" alt="image" src="https://github.com/user-attachments/assets/8423e130-5191-4bfe-8485-b9380117ceef" />
+<img width="826" height="502" alt="image" src="https://github.com/user-attachments/assets/727b7f78-b40d-4bfb-8d9b-ef2e2b71a72f" />
+<img width="845" height="756" alt="image" src="https://github.com/user-attachments/assets/79742752-75e2-4901-897c-57751c82bf40" />
 
-Attach Block Volume via Putty
+
+ # Attach Block Volume via Putty
 
 Run lsblk command to check the existing volumes in the server
-<img width="790" height="493" alt="image" src="https://github.com/user-attachments/assets/1919cab3-0030-463d-ba81-ebd4d8690146" />
+ 
+lsblk
+<img width="846" height="512" alt="image" src="https://github.com/user-attachments/assets/9ad04c30-e00d-474e-8527-cfc156fbef3b" />
 
 To attach new volume,open that particular attached BV in OCI
 
 Go to three dots
+<img width="1830" height="777" alt="image" src="https://github.com/user-attachments/assets/ddc27d2d-8c17-4ba1-9ff8-ef52c23a3081" />
 
 select iSCSI commands & information
+<img width="1902" height="815" alt="image" src="https://github.com/user-attachments/assets/29e984d5-8084-4deb-920f-03335293c1a7" />
+<img width="1485" height="811" alt="image" src="https://github.com/user-attachments/assets/b52d1b36-7c60-42d7-b95f-73a33379e896" />
 
-<img width="1860" height="741" alt="image" src="https://github.com/user-attachments/assets/50cad406-9b1b-41f1-9f0b-0a6b1b155029" />
-Copy the Attach Command and execute it on the server.
-<img width="1522" height="757" alt="image" src="https://github.com/user-attachments/assets/c9b21cd3-a862-466f-aa98-3fab66e8223c" />
-<img width="811" height="516" alt="image" src="https://github.com/user-attachments/assets/9f123f0d-bafb-474f-8bbb-49c99b7264d9" />
-<img width="898" height="749" alt="image" src="https://github.com/user-attachments/assets/a2322ea1-49a4-4162-84ef-64b480f1b29f" />
-<img width="585" height="62" alt="image" src="https://github.com/user-attachments/assets/fb3fbfc1-b08f-40eb-9647-56c64509a9b6" />
-<img width="691" height="263" alt="image" src="https://github.com/user-attachments/assets/38f10496-6143-4ac4-a96d-de609f6f95db" />
-<img width="604" height="85" alt="image" src="https://github.com/user-attachments/assets/8375eec1-f85a-4c99-b673-aaf911a16dfe" />
-<img width="744" height="473" alt="image" src="https://github.com/user-attachments/assets/3f26e9d5-4fae-4e06-a165-46aed393d74f" />
-<img width="787" height="300" alt="image" src="https://github.com/user-attachments/assets/806df0dd-4792-45d3-9a19-5ea9f8274272" />
-<img width="808" height="51" alt="image" src="https://github.com/user-attachments/assets/9259b82a-dad4-4da3-afb7-3ce239e2e56f" />
-<img width="486" height="32" alt="image" src="https://github.com/user-attachments/assets/b1cdb4eb-cc5f-4141-81fd-3d798fc36172" />
-<img width="728" height="514" alt="image" src="https://github.com/user-attachments/assets/47b4c4a0-d43f-49fc-8869-dba80259b4fd" />
-<img width="803" height="330" alt="image" src="https://github.com/user-attachments/assets/2c205472-c6e6-419d-b699-cda65ca44fa8" />
-<img width="732" height="258" alt="image" src="https://github.com/user-attachments/assets/4a48fa4f-6710-4340-853c-9a8d6235a611" />
+Run this commands
+sudo iscsiadm -m node -o new -T iqn.2015-12.com.oracleiaas:91dfede4-6f88-4a5e-bdc4-de6296621cde -p 169.254.2.2:3260
+sudo iscsiadm -m node -o update -T iqn.2015-12.com.oracleiaas:91dfede4-6f88-4a5e-bdc4-de6296621cde -n node.startup -v automatic
+sudo iscsiadm -m node -T iqn.2015-12.com.oracleiaas:91dfede4-6f88-4a5e-bdc4-de6296621cde -p 169.254.2.2:3260 -l
 
-<img width="442" height="45" alt="image" src="https://github.com/user-attachments/assets/0dfd830a-250e-4722-9932-4f6e369ba9c1" />
-<img width="798" height="290" alt="image" src="https://github.com/user-attachments/assets/dbf156ad-aa7e-4949-94b8-b1e5d7cda7fe" />
+<img width="827" height="512" alt="image" src="https://github.com/user-attachments/assets/2648cd96-b085-4ad2-8737-74bc165e5b3b" />
 
+After this
+
+Again, run the lsblk command to check whether new volume has been created or not
+<img width="831" height="497" alt="image" src="https://github.com/user-attachments/assets/4e3b71cd-44cc-4746-a61e-8e66943d8320" />
+
+we can check , one new volume is created
+
+We can run df –h command to check if this volume is showing or not
+
+df -h
+
+<img width="827" height="515" alt="image" src="https://github.com/user-attachments/assets/3dfa1c46-49f6-45f7-ab0c-f2bdcd355def" />
+
+
+It is still not showing, so now we have to mount this volume to be ready to be used.
+
+# Mounting Block Volumes for Immediate Use
+
+<img width="1150" height="861" alt="image" src="https://github.com/user-attachments/assets/4c45ca99-38d0-4d23-bae2-375267776ef8" />
+
+  Create a new partition Format the Disk , Run "fdisk /dev/sdb" command , and type m for help
+<img width="700" height="952" alt="image" src="https://github.com/user-attachments/assets/a6345a75-7268-405e-9570-8807da417e8c" />
+<img width="762" height="477" alt="image" src="https://github.com/user-attachments/assets/9fcca73d-cae9-44d7-9677-ae6dc6235e87" />
+
+b. Type “n” to create a new partition , select default and type "w"
+<img width="506" height="147" alt="image" src="https://github.com/user-attachments/assets/bce44e55-489a-4f98-855d-7cde8944c983" />
+<img width="816" height="517" alt="image" src="https://github.com/user-attachments/assets/c9598159-dc7f-46d1-bcd8-b796783658df" />
+<img width="797" height="536" alt="image" src="https://github.com/user-attachments/assets/eb777abf-8ae4-43e6-8871-c2fb872cfa61" />
+
+# Create a Physical Volume
+         
+ pvcreate /dev/sdb1
+<img width="811" height="407" alt="image" src="https://github.com/user-attachments/assets/1757d9de-62d6-45c9-bd62-686f46fac1fb" />
+
+ # Create a Volume Group
+<img width="615" height="127" alt="image" src="https://github.com/user-attachments/assets/49cee3d8-5564-47e6-91c8-0e378eadfb0e" />
+
+Run “vgdisplay vg_u01” to display the volume group created and to see the Number of Physical Extent
+
+          vgdisplay vg_u01
+
+<img width="800" height="465" alt="image" src="https://github.com/user-attachments/assets/7dd7b3a6-1087-465e-a0a8-0752d75933f2" />
+
+ # Create a logical volume and map it to our volume group
+
+        lvcreate -l 12799 -n lv_u01 vg_u01
+<img width="677" height="92" alt="image" src="https://github.com/user-attachments/assets/8aa5e2fc-a7bb-4844-8b94-0f7cb960af61" />
+
+The number 12799 represents the extent size in the volume group vg_u01. Each extent is typically 4MB, so this would create a logical volume of approximately 51.2GB (12799 extents * 4MB per extent).
+
+to check the size of created lv run lsblk
+
+            lsblk
+<img width="652" height="292" alt="image" src="https://github.com/user-attachments/assets/f8ce4e46-6e0c-4f4c-8fba-b7b9aa1948b0" />
+
+        ls -l /dev/mapper/vg_u01-lv_u01
+
+<img width="771" height="77" alt="image" src="https://github.com/user-attachments/assets/cd6b8c9b-c914-45e5-adec-21a82b674c23" />
+
+
+# Logical volume is created inside our volume group.
+
+ Logical volume is created inside our volume group.
+       mkfs.ext4 /dev/mapper/vg_u01-lv_u01
+<img width="785" height="332" alt="image" src="https://github.com/user-attachments/assets/1cdcc078-5ac8-4c72-a17e-5d329c684a3b" />
+
+
+Create a Directory and mount the logical volume “mkdir /u01” , and mount ext4 file system , “mount –t ext4 /dev/mapper/vg_u01-lv_u01 /u01
+
+                       mkdir /u01
+
+
+<img width="847" height="762" alt="image" src="https://github.com/user-attachments/assets/fe7e95f5-7ffc-4f5d-9285-521eb083a57c" />
+
+<img width="817" height="502" alt="image" src="https://github.com/user-attachments/assets/be3da081-44e9-4372-9020-b72abef80e8e" />
+
+<img width="762" height="357" alt="image" src="https://github.com/user-attachments/assets/45a70309-0035-4aed-a7a5-5179f58f6716" />
+
+  mkfs.ext4 /dev/mapper/vg_u01-lv_u01
+
+<img width="832" height="517" alt="image" src="https://github.com/user-attachments/assets/044b16ef-2ee1-42f9-8acf-d25befce734f" />
+
+<img width="835" height="492" alt="image" src="https://github.com/user-attachments/assets/7c727dc1-2116-4fdc-91fe-f8304e67833b" />
+
+run mount –a command
+
+                     mount -a
+
+                    df -h
+
+
+<img width="886" height="532" alt="image" src="https://github.com/user-attachments/assets/8abad8a9-6ce7-4f95-979e-9ebcc5821915" />
+
+in last, reboot the server and again run df -h and check
+
+<img width="1606" height="740" alt="image" src="https://github.com/user-attachments/assets/708fe026-e637-42b2-a7d3-3a1a8d874378" />
+
+<img width="1536" height="840" alt="image" src="https://github.com/user-attachments/assets/7cbc8b77-9154-44f3-b88f-e1a6003d5f78" />
+
+<img width="816" height="512" alt="image" src="https://github.com/user-attachments/assets/9974bdea-0936-4ff7-bb27-3bf604eaffdc" />
 
 
