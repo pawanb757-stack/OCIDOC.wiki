@@ -34,13 +34,26 @@ Advanced Management: Supports lifecycle management (automated archiving/deletion
 <img width="1822" height="677" alt="image" src="https://github.com/user-attachments/assets/186f8ff5-8134-48a9-9495-757b3559438b" />
 <img width="1890" height="546" alt="image" src="https://github.com/user-attachments/assets/d38faf1e-c66e-48bf-b1aa-87d83d7cff77" />
 
-2.Click on Create Bucket, fill in all the details required to create a bucket
-<img width="1877" height="771" alt="image" src="https://github.com/user-attachments/assets/911fe3a0-5906-409c-ba2e-37b5640d8073" />
+2.Click on Create Bucket, fill in all the details required to create a bucket(## bucket name;# Test_bucket-20260510)
 
+<img width="1382" height="590" alt="image" src="https://github.com/user-attachments/assets/bce65e94-0633-475d-98c8-0a0fed70b1c2" />
 3.Next, enable auto tiering and select Encrypt using Oracle managed keys.
 <img width="1872" height="782" alt="image" src="https://github.com/user-attachments/assets/ccc8c3aa-aced-4a64-a2c0-8ad88de77382" />
 
 4.Hit the create bucket
 <img width="1885" height="782" alt="image" src="https://github.com/user-attachments/assets/47087ceb-16d2-4be9-aee2-ddea42c43ff9" />
+
+<img width="1530" height="761" alt="image" src="https://github.com/user-attachments/assets/bbab5011-c0ca-481b-81dc-72ec7ded8209" />
+
+5.In the Objects , select your files by clicking the select files link or by dragging and dropping them.
+<img width="1617" height="587" alt="image" src="https://github.com/user-attachments/assets/012f380e-519a-4897-b2c1-eb13f220a587" />
+<img width="497" height="290" alt="image" src="https://github.com/user-attachments/assets/bbc6fe6e-5ee4-4d70-acdb-a6a96183b4f7" />
+
+# How to give PAR request
+step 1: select your bucket.
+
+step 2: click Management under Resources and click create Pre-Authenticated Request.
+
+
 
 
