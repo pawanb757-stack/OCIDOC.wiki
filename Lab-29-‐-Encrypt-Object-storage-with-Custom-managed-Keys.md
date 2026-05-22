@@ -66,6 +66,10 @@ Step 5: Assign policy
 
 Create new policy or click on the existing policy. Here we have policy for vault service. So wee add policy statement only.
 
-Click on policy and Go to Statements
+Click on create Policy Statements
+<img width="1875" height="756" alt="image" src="https://github.com/user-attachments/assets/50560977-f568-4281-bc6f-845dd69318d9" />
+<img width="1487" height="807" alt="image" src="https://github.com/user-attachments/assets/14990ef1-47dc-457d-96eb-bf908943a510" />
 
-Click on Edit Policy Statements
+### Now, assign vault key existing bucket
+
+<img width="1587" height="792" alt="image" src="https://github.com/user-attachments/assets/801a3ca1-1aa9-47d6-b357-24a1d9396ad0" />
