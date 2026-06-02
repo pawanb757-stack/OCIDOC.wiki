@@ -40,6 +40,18 @@ Step 1- Navigate to Governance & Administration and select the option [Tag Names
 <img width="1892" height="796" alt="image" src="https://github.com/user-attachments/assets/fda1fd5b-ea1e-4a6b-a423-a42fc4e33762" />
 <img width="1528" height="457" alt="image" src="https://github.com/user-attachments/assets/d46a39fd-e819-42ad-b5b2-02ddace891fa" />
 
+8. — Apply Defined Tags to Resource
+Step1:Open Resource ,Compute → Instances,Open instance.Click Tags
+
+<img width="1582" height="655" alt="image" src="https://github.com/user-attachments/assets/dc19100a-9268-47bc-8e65-e1318e0ca99e" />
+
+9.Add Defined Tag ,Select Namespace,Select Key,Select Value,Click Add Tag
+
+<img width="1533" height="802" alt="image" src="https://github.com/user-attachments/assets/fabb89c8-6baf-411b-b4aa-d461b87b124c" />
+
+## now we can see the tag is add in the instance.
+<img width="1597" height="636" alt="image" src="https://github.com/user-attachments/assets/64559953-459c-413e-ad8e-9758370be7ec" />
+
 
 
 
