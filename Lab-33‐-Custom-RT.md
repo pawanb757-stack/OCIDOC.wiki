@@ -25,3 +25,26 @@ Click on Route Rule then add Route Rules
 • Target Type: NAT Gateway
 
 Click Add Route Rules
+
+<img width="1877" height="781" alt="image" src="https://github.com/user-attachments/assets/dd1c96a2-c662-4be5-aa56-26c933f91619" />
+<img width="1877" height="781" alt="image" src="https://github.com/user-attachments/assets/dd1c96a2-c662-4be5-aa56-26c933f91619" />
+<img width="1545" height="672" alt="image" src="https://github.com/user-attachments/assets/3da54f32-edc6-4635-9cfe-f7f02b473840" />
+
+To attach the Route Table to subnet-
+
+## ## ## Go to the subnet, select public subnet and attach the newly created custom route table.
+<img width="1577" height="805" alt="image" src="https://github.com/user-attachments/assets/028df965-e2be-4794-bb88-f81e2f91765e" />
+
+Click on Edit
+
+<img width="1610" height="612" alt="image" src="https://github.com/user-attachments/assets/a0660d96-a772-4130-a83d-d41f7d65693a" />
+<img width="1610" height="612" alt="image" src="https://github.com/user-attachments/assets/a0660d96-a772-4130-a83d-d41f7d65693a" />
+<img width="1610" height="612" alt="image" src="https://github.com/user-attachments/assets/a0660d96-a772-4130-a83d-d41f7d65693a" />
+
+Select Custom Route Table and Click Save Changes
+<img width="1506" height="797" alt="image" src="https://github.com/user-attachments/assets/5a4f84fc-6be5-4a57-9277-048b01bf3a8c" />
+
+
+### ### ### Our Custom Route Table successfully attached to public subnet
+<img width="1543" height="786" alt="image" src="https://github.com/user-attachments/assets/7155ea35-b209-4849-8898-c97860d9584a" />
+
