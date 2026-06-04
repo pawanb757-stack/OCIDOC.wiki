@@ -25,20 +25,21 @@ Step 1- Navigate to Governance & Administration and select the option [Tag Names
 <img width="1896" height="608" alt="image" src="https://github.com/user-attachments/assets/c4586ecb-fe0c-4ec3-b44a-1ef06c4386d6" />
 
 3.Click on Create tag namespace and fill in the required details
-<img width="1872" height="870" alt="image" src="https://github.com/user-attachments/assets/05191da6-ce53-421a-804f-40610086062e" />
+<img width="1852" height="787" alt="image" src="https://github.com/user-attachments/assets/e1dd60f6-eb86-468b-91b0-01ac7b682bae" />
+
+
 
 4.Hit create, and the tag namespace has been created
-<img width="1907" height="547" alt="image" src="https://github.com/user-attachments/assets/3ef743d5-967a-4dd3-bef3-7c7f3a922d95" />
+<img width="1446" height="415" alt="image" src="https://github.com/user-attachments/assets/13f56857-2f47-4a21-96d2-83203747c9ef" />
 
 5.Click on Flip_tags and enter the create tag key definition
-<img width="1896" height="873" alt="image" src="https://github.com/user-attachments/assets/15556509-8cb2-46a2-ad75-2c46a89c9c50" />
+<img width="1475" height="791" alt="image" src="https://github.com/user-attachments/assets/471cb4e0-5712-41fe-b46e-ab05c9a62f76" />
 
 6.Enter tag key, description, enable cost-tracking and tag value type
-<img width="1907" height="872" alt="image" src="https://github.com/user-attachments/assets/8be08c09-d338-462d-bb36-38fc91c88a0c" />
-
+<img width="1880" height="785" alt="image" src="https://github.com/user-attachments/assets/704b6328-aa5f-4eb2-aa04-af30daf1f6fc" />
 7.Create one more tag key
-<img width="1892" height="796" alt="image" src="https://github.com/user-attachments/assets/fda1fd5b-ea1e-4a6b-a423-a42fc4e33762" />
-<img width="1528" height="457" alt="image" src="https://github.com/user-attachments/assets/d46a39fd-e819-42ad-b5b2-02ddace891fa" />
+<img width="1533" height="646" alt="image" src="https://github.com/user-attachments/assets/578c592b-e8e8-4c5a-933d-30381fadce8a" />
+
 
 8. — Apply Defined Tags to Resource
 Step1:Open Resource ,Compute → Instances,Open instance.Click Tags
@@ -47,12 +48,7 @@ Step1:Open Resource ,Compute → Instances,Open instance.Click Tags
 
 9.Add Defined Tag ,Select Namespace,Select Key,Select Value,Click Add Tag
 
-<img width="1533" height="802" alt="image" src="https://github.com/user-attachments/assets/fabb89c8-6baf-411b-b4aa-d461b87b124c" />
+<img width="1530" height="792" alt="image" src="https://github.com/user-attachments/assets/a516faf4-f3fe-467e-aebc-8a2ffcc86ccf" />
 
 ## now we can see the tag is add in the instance.
-<img width="1597" height="636" alt="image" src="https://github.com/user-attachments/assets/64559953-459c-413e-ad8e-9758370be7ec" />
-
-
-
-
-
+<img width="1490" height="623" alt="image" src="https://github.com/user-attachments/assets/390df837-cfba-4ec4-aee7-a842baf9746a" />
