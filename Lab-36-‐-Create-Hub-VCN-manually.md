@@ -67,6 +67,8 @@ private subnet fill required information
 <img width="1571" height="787" alt="image" src="https://github.com/user-attachments/assets/e2bbb4a4-9846-49d9-97cf-01f53b1a5290" />
 <img width="1472" height="732" alt="image" src="https://github.com/user-attachments/assets/ca1c19d0-895c-496f-b37b-94dce21d95c1" />
 
+## Login into putty
+<img width="777" height="466" alt="image" src="https://github.com/user-attachments/assets/4841ea58-d5ba-418b-b1de-06201961e507" />
 
 
 
