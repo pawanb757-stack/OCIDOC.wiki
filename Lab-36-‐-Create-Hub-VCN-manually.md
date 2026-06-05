@@ -45,14 +45,28 @@ Step 7- Add Custom route rules to our route table
 ### successfully create
 <img width="1552" height="492" alt="image" src="https://github.com/user-attachments/assets/46eb2db8-2f0e-41cb-9edf-7fec835d9da7" />
 
-Step 8- To create a public subnet, navigate to VCN and go to subnet tab and click on create subnet
+Step 8- To create a public subnet and private subnet, navigate to VCN and go to subnet tab and click on create subnet
 <img width="1542" height="727" alt="image" src="https://github.com/user-attachments/assets/ab3f6050-1908-46da-afa0-e6ba8d1ea14e" />
 <img width="1581" height="780" alt="image" src="https://github.com/user-attachments/assets/0ac2b43a-704d-431e-a2bc-bfadc05e8414" />
 <img width="1767" height="557" alt="image" src="https://github.com/user-attachments/assets/36fa0063-4272-4d5f-b7d1-fd6f7ada3179" />
 <img width="1892" height="782" alt="image" src="https://github.com/user-attachments/assets/2485ecae-2b30-4d38-bcf9-e9609497bd46" />
 
-### successfully create
+### public subnet successfully create
 <img width="1541" height="605" alt="image" src="https://github.com/user-attachments/assets/07859c7b-30a9-4798-82c7-ee40ea7d6785" />
+
+private subnet fill required information
+
+<img width="1612" height="662" alt="image" src="https://github.com/user-attachments/assets/d62570c5-0623-4d63-8b56-562aad8454cd" />
+<img width="1542" height="652" alt="image" src="https://github.com/user-attachments/assets/5269e712-dcaa-4e94-8944-f325fad15de5" />
+<img width="1886" height="543" alt="image" src="https://github.com/user-attachments/assets/746fc8b2-d2fc-4d5d-8da8-52a587cacfb8" />
+
+### public subnet successfully create
+<img width="1562" height="647" alt="image" src="https://github.com/user-attachments/assets/008e921e-cb27-4a0c-99f5-a9ce1b8f4965" />
+
+**now we create a new instance with using our "hub-custom-vcn".**
+<img width="1571" height="787" alt="image" src="https://github.com/user-attachments/assets/e2bbb4a4-9846-49d9-97cf-01f53b1a5290" />
+<img width="1472" height="732" alt="image" src="https://github.com/user-attachments/assets/ca1c19d0-895c-496f-b37b-94dce21d95c1" />
+
 
 
 
