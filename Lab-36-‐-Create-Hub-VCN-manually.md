@@ -27,8 +27,9 @@ Step 4- Inside hub-custom-vcn navigate to security list and click on create secu
 <img width="1517" height="487" alt="image" src="https://github.com/user-attachments/assets/d05369c5-f069-47a1-85cc-d5032b13297d" />
 
 Step 5- Under security rules add ingress and egress rules
-<img width="1482" height="510" alt="image" src="https://github.com/user-attachments/assets/787ef9fd-f19f-4b11-b253-dd69e20eb373" />
-<img width="1547" height="492" alt="image" src="https://github.com/user-attachments/assets/b018c0ba-2ffd-4c8e-bd5c-f935bd763a8e" />
+<img width="1502" height="787" alt="image" src="https://github.com/user-attachments/assets/58327725-1d0d-43d5-8032-7ef5a6b00aa3" />
+<img width="1542" height="345" alt="image" src="https://github.com/user-attachments/assets/80a846b6-c927-4a5c-89ef-971facea6f50" />
+
 <img width="1520" height="477" alt="image" src="https://github.com/user-attachments/assets/cf91202f-c7ce-4f0f-8972-0086e41c44f1" />
 
 Step 6- click Create Route Table. Provide the required details and create the Route Table.
@@ -68,7 +69,7 @@ private subnet fill required information
 <img width="1472" height="732" alt="image" src="https://github.com/user-attachments/assets/ca1c19d0-895c-496f-b37b-94dce21d95c1" />
 
 ## Login into putty
-<img width="777" height="466" alt="image" src="https://github.com/user-attachments/assets/4841ea58-d5ba-418b-b1de-06201961e507" />
+<img width="797" height="505" alt="image" src="https://github.com/user-attachments/assets/9449f9a4-dfab-47c0-9c16-a2e6ad40ee6b" />
 
 
 
