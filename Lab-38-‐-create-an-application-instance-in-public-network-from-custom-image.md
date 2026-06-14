@@ -49,6 +49,9 @@ When application traffic increases, multiple identical servers can be created qu
 ## How to create custom image
 
 1.Install all the security software
+
+          yum install unzip
+
 <img width="1116" height="461" alt="image" src="https://github.com/user-attachments/assets/0b07385e-5a28-4356-9cec-36e1c6299c03" />
 <img width="1171" height="207" alt="image" src="https://github.com/user-attachments/assets/ddae3c83-6a82-4177-ac9c-815a8782961c" />
 
