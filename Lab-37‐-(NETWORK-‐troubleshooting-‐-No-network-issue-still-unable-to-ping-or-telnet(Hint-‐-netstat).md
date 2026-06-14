@@ -65,6 +65,5 @@ Since the connection is refusing, it means no application is running on the serv
 <img width="786" height="516" alt="image" src="https://github.com/user-attachments/assets/296e91bc-4c4c-474a-b4ad-1e8bf3ff89b5" />
 
 5.As we can see that this application is listening on port 80, now telnet on port 80
-
-<img width="642" height="116" alt="image" src="https://github.com/user-attachments/assets/a48d4071-9ef1-4d97-91cb-500df10020f0" />
+<img width="723" height="115" alt="image" src="https://github.com/user-attachments/assets/38fa5a44-c5d2-422c-8d01-e19ad5a0a355" />
 
