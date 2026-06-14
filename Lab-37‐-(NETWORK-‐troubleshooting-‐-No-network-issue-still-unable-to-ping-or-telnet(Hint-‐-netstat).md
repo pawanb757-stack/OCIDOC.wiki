@@ -30,9 +30,13 @@ We Check Both Ingress and Egress Rules.
 
 5.Now, port 80 is allowed in egress rule for destination so we will again check the telnet
 
+                   telnet 10.0.0.108 80 
+
 <img width="607" height="112" alt="image" src="https://github.com/user-attachments/assets/a5d4c53b-28cd-491c-9fe2-f4d34d3ef0f3" />
 
 6.Again, the same error, now we will check the server-level firewall status and allowed ports
+       
+                 systemctl status firewall
 
 <img width="792" height="142" alt="image" src="https://github.com/user-attachments/assets/e8228da8-56b8-4937-acd4-b66a702e1772" />
 
@@ -45,25 +49,34 @@ Since the connection is refusing, it means no application is running on the serv
 1.execute this command
 
            netstat -plan | grep -i 22
-           netstat -plan | grep -i 80
-
+          
 <img width="806" height="366" alt="image" src="https://github.com/user-attachments/assets/33faf756-f49e-4da7-849f-0d256f7cc6ed" />
+
+                 netstat -plan | grep -i 80
+
 <img width="765" height="912" alt="image" src="https://github.com/user-attachments/assets/81aaf443-ed5a-45be-861e-ead633a633f4" />
 
 2.Now we will install httpd
           
             yum install httpd
 
-<img width="592" height="291" alt="image" src="https://github.com/user-attachments/assets/d1e68786-4120-4f3a-8f8e-c2db3be845bd" />
+
+<img width="971" height="410" alt="image" src="https://github.com/user-attachments/assets/f59fc746-3bea-4a1b-a82f-7f01d70a18f5" />
 
 3.httpd has been installed so now we will check the status first
+        
+                 systemctl start httpd
 
 <img width="786" height="92" alt="image" src="https://github.com/user-attachments/assets/4fc79249-784f-4b52-90ea-b7cee3288748" />
 
 4.As we can see, httpd is dead, let's start it
+         
+              systemctl status httpd
 
 <img width="786" height="516" alt="image" src="https://github.com/user-attachments/assets/296e91bc-4c4c-474a-b4ad-1e8bf3ff89b5" />
 
 5.As we can see that this application is listening on port 80, now telnet on port 80
-<img width="723" height="115" alt="image" src="https://github.com/user-attachments/assets/38fa5a44-c5d2-422c-8d01-e19ad5a0a355" />
 
+            telnet 10.0.0.108 80 
+
+<img width="642" height="116" alt="Screenshot 2026-06-12 084622" src="https://github.com/user-attachments/assets/400fe493-15de-472d-8757-f5d0212443aa" />
