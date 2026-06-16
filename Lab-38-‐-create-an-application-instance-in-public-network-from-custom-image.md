@@ -88,6 +88,8 @@ When application traffic increases, multiple identical servers can be created qu
 
 7.Now we can see if the security software is present or not
 
+            yum list installed httpd
+
 <img width="797" height="95" alt="image" src="https://github.com/user-attachments/assets/99be1986-b406-47be-ace8-23cfe97c6714" />
 
 ** security software is present on this server.**
