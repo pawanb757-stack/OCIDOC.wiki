@@ -47,10 +47,10 @@ All administrators use one secure entry point.
 
 **Follow to connect app instance with jump server**
 
-Create Application Instance in private Subnet with select Custom Hardened image shape for our Applica
+##  Instance
 
 <img width="1587" height="546" alt="image" src="https://github.com/user-attachments/assets/2f8175f3-b890-4115-8948-1c61127d86a9" />
-
+<img width="912" height="316" alt="image" src="https://github.com/user-attachments/assets/7b170fff-ca9b-4e9e-b5d0-59ee3be2f53a" />
 
 Login to Jump Server via putty.
 
