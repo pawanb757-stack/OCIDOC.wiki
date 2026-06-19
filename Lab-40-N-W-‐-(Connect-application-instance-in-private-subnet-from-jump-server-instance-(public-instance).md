@@ -18,6 +18,8 @@ Suppose a company has:
 **Architecture**
 
 <img width="912" height="316" alt="image" src="https://github.com/user-attachments/assets/7b170fff-ca9b-4e9e-b5d0-59ee3be2f53a" />
+<img width="1471" height="647" alt="image" src="https://github.com/user-attachments/assets/6a1b799f-7b8f-4700-bdac-7f5ef99998eb" />
+
 
 ## What is a Jump Server?
 
