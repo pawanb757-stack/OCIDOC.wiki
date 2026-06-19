@@ -43,8 +43,18 @@ Application and Database servers are usually placed in private subnets.
 
 All administrators use one secure entry point.
 
+**Follow to connect app instance with jump server**
 
-2.here we do console level setup for connection
+Create Application Instance in private Subnet with select Custom Hardened image shape for our Application instance
+
+<img width="1772" height="696" alt="image" src="https://github.com/user-attachments/assets/be22eb8a-862d-43fe-b618-2419aad638b8" />
+<img width="1517" height="752" alt="image" src="https://github.com/user-attachments/assets/2e1c794d-f037-436b-8024-85a320c07610" />
+<img width="1740" height="657" alt="image" src="https://github.com/user-attachments/assets/52406631-230f-4252-b398-4d310bde51b7" />
+
+ we can see that App server created with private ip only .
+<img width="1505" height="586" alt="image" src="https://github.com/user-attachments/assets/ca447ec7-7eb1-4134-ae2d-4841706dc248" />
+
+**here we do console level setup for connection**
 
 <img width="1555" height="550" alt="image" src="https://github.com/user-attachments/assets/e83e1cfd-be5c-44ba-80f2-20efa8be3ece" />
 
@@ -90,11 +100,14 @@ we can see Both the security list configure
 
 ### Now Login in to Public subnet and try to ping Pvt Instance IP
 
-ping 10.0.0.192
+     ping 10.0.1.211
+
 As we seen that ping command successfully work here and communication with public subnet.
 
+<img width="1035" height="540" alt="image" src="https://github.com/user-attachments/assets/53f4f313-67f9-476c-a1c7-a5d63b2672ac" />
 
-Update port
+## Update port
+
 Now we Update port in our security list.
 
 To Update Port we first go to the public subnet and update the port 22 in egress rules.
@@ -122,11 +135,47 @@ Destination Port - 22
 <img width="1056" height="666" alt="image" src="https://github.com/user-attachments/assets/80e4124b-9eb0-4163-97b6-8a8a1bb1f733" />
 
 adding both Public and Private subnet. We Try to check port Connectivity by the telnet Command in Public Subnet
+               telnet 10.0.1.211 22
 
 
+login into the Private subnet via Public Subnet
+  
+    Create Directory with Name of Keys
+
+               mkdir keys
+
+Check the created Directory
+
+                 ls - lrth
+
+<img width="727" height="137" alt="image" src="https://github.com/user-attachments/assets/fff3a466-1307-417d-9f14-06fdfef52597" />
+
+Directory Name keys created
 
 
+Now we go into directory key
 
+          cd keys
+<img width="351" height="60" alt="image" src="https://github.com/user-attachments/assets/4ed0d2a1-278c-4a31-9b98-b7ff75f3d433" />
 
+Next we create file in keys directory
 
+     vi privkey.pem
 
+Here we use original private key in .pem formate because server does not understand the .ppk formate.
+
+Now we insert the our private Key here
+
+To Enter the key press
+
+           ESC key + i Key
+
+To Save the File Press
+
+              ESC key + : + wq + ! (esc:wq!)
+
+<img width="672" height="552" alt="image" src="https://github.com/user-attachments/assets/c46bc5bd-d354-4194-966b-b881fd341135" />
+
+we save the key and exit from the vi editor and its permission
+
+          ls - lrth
