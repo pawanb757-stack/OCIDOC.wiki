@@ -50,10 +50,7 @@ then choose the option bi-directional and then run the analysis.
 <img width="872" height="660" alt="image" src="https://github.com/user-attachments/assets/3c956899-a7cf-4dde-a7ef-4dd08a627f1b" />
 
 
-after apply all above approach you will get this reachability.
 
-Example
-<img width="1843" height="562" alt="image" src="https://github.com/user-attachments/assets/7bf0afa4-988d-42d0-a4e0-d754c54f15f2" />
 
 
 
