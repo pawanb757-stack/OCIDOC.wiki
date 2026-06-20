@@ -50,7 +50,6 @@ All administrators use one secure entry point.
 ##  Instance
 
 <img width="1587" height="546" alt="image" src="https://github.com/user-attachments/assets/2f8175f3-b890-4115-8948-1c61127d86a9" />
-<img width="1471" height="647" alt="image" src="https://github.com/user-attachments/assets/6a1b799f-7b8f-4700-bdac-7f5ef99998eb" />
 
 **1. let's Configure Ingress Rules on the Private Subnet**
 
