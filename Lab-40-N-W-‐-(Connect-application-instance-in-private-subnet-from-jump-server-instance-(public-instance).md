@@ -17,8 +17,6 @@ Suppose a company has:
 
 **Architecture**
 
-<img width="912" height="316" alt="image" src="https://github.com/user-attachments/assets/7b170fff-ca9b-4e9e-b5d0-59ee3be2f53a" />
-
 
 
 ## What is a Jump Server?
