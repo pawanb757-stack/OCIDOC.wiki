@@ -18,7 +18,7 @@ Suppose a company has:
 **Architecture**
 
 <img width="912" height="316" alt="image" src="https://github.com/user-attachments/assets/7b170fff-ca9b-4e9e-b5d0-59ee3be2f53a" />
-<img width="1471" height="647" alt="image" src="https://github.com/user-attachments/assets/6a1b799f-7b8f-4700-bdac-7f5ef99998eb" />
+
 
 
 ## What is a Jump Server?
@@ -50,7 +50,8 @@ All administrators use one secure entry point.
 ##  Instance
 
 <img width="1587" height="546" alt="image" src="https://github.com/user-attachments/assets/2f8175f3-b890-4115-8948-1c61127d86a9" />
-<img width="912" height="316" alt="image" src="https://github.com/user-attachments/assets/7b170fff-ca9b-4e9e-b5d0-59ee3be2f53a" />
+<img width="1471" height="647" alt="image" src="https://github.com/user-attachments/assets/6a1b799f-7b8f-4700-bdac-7f5ef99998eb" />
+
 
 Login to Jump Server via putty.
 
@@ -151,10 +152,12 @@ Here we check the our present working directory
 Now we successfully login into the Applicaiton server by pvt subnet
 
 
+
 <img width="732" height="22" alt="image" src="https://github.com/user-attachments/assets/f4e10e5e-95db-47a6-a069-e7b48d2d7148" />
 
 
 <img width="790" height="52" alt="image" src="https://github.com/user-attachments/assets/d1671b1d-c998-4f35-956b-80d33cb86eb7" />
+
 
 
 <img width="282" height="82" alt="image" src="https://github.com/user-attachments/assets/112fa5de-800e-488c-986f-c0441ee735e7" />
