@@ -149,14 +149,20 @@ Here we check the our present working directory
                ssh -i /root/keys/privkey.pem opc@10.0.0.192
 **Type Yes**
 
-Now we successfully login into the Applicaiton server by pvt subnet
+Now we successfully login into the Applicaiton server
 
 
 
 <img width="732" height="22" alt="image" src="https://github.com/user-attachments/assets/f4e10e5e-95db-47a6-a069-e7b48d2d7148" />
 
 
+
+
 <img width="790" height="52" alt="image" src="https://github.com/user-attachments/assets/d1671b1d-c998-4f35-956b-80d33cb86eb7" />
+
+             
+
+                  pwd
 
 
 
