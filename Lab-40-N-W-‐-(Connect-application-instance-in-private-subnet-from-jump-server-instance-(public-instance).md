@@ -17,6 +17,7 @@ Suppose a company has:
 
 **Architecture**
 
+<img width="912" height="316" alt="Screenshot 2026-06-18 194917" src="https://github.com/user-attachments/assets/02c14d31-28f7-4533-bb0f-70e877fa8532" />
 
 
 ## What is a Jump Server?
@@ -45,17 +46,31 @@ All administrators use one secure entry point.
 
 **Follow to connect app instance with jump server**
 
-##  Instance
+**Prerequisites**
 
-<img width="1587" height="546" alt="image" src="https://github.com/user-attachments/assets/2f8175f3-b890-4115-8948-1c61127d86a9" />
+1. A VCN must be available.
+
+2. One Public Subnet for the Jump Server.
+
+3. One Private Subnet for the Application Instance.
+
+4. A Jump Server instance deployed in the Public Subnet with:
+
+* Public IP Address
+
+* Private IP Address
+
+5. An Application Instance deployed in the Private Subnet with:
+
+* Private IP Address
 
 **1. let's Configure Ingress Rules on the Private Subnet**
 
 To allow communication from the Jump Server to the Application Instance, add the Ingress Rules in the Security List associated with the Private Subnet.
 
-Allow ICMP traffic from the Public Subnet CIDR for Ping validation.
+**Allow ICMP traffic from the Public Subnet CIDR for Ping validation.**
 
-Allow TCP Port 22 (SSH) from the Public Subnet CIDR for SSH connectivity.
+**Allow TCP Port 22 (SSH) from the Public Subnet CIDR for SSH connectivity.**
 
 <img width="1577" height="502" alt="image" src="https://github.com/user-attachments/assets/adb540c4-b801-4ce3-9792-6f12c7f45184" />
 
@@ -63,9 +78,10 @@ Allow TCP Port 22 (SSH) from the Public Subnet CIDR for SSH connectivity.
 
 To allow outbound communication from the Jump Server to the Application Instance, add the Egress Rule in the Security List associated with the Public Subnet.
 
- To Allow ICMP traffic to the Private Subnet CIDR for Ping connectivity
+** To Allow ICMP traffic to the Private Subnet CIDR for Ping connectivity**
 
-To Allow TCP Port 22 (SSH) to the Private Subnet CIDR for SSH connectivity.
+**To Allow TCP Port 22 (SSH) to the Private Subnet CIDR for SSH connectivity.**
+
 
 <img width="1487" height="501" alt="image" src="https://github.com/user-attachments/assets/1760b69e-53aa-448d-b3e3-59780368a7d4" />
 
@@ -77,6 +93,7 @@ Login to Jump Server via putty.
 
          ping 10.0.0.178
 
+
  Perform telent to App server from Jump Server at port 22 to check the port availbiliyt and connectivity
 
          telnet 10.0.0.178 22
@@ -84,10 +101,13 @@ Login to Jump Server via putty.
                Connected 10.0.0.178.
 
 
+
 All three steps working properly
 
 
+
 <img width="546" height="357" alt="image" src="https://github.com/user-attachments/assets/98b7e15d-756d-43b6-894c-fd361e67d031" />
+
 
 
 
@@ -164,6 +184,8 @@ Here we check the our present working directory
 **Login in Private Subnet**
 
                ssh -i /root/keys/privkey.pem opc@10.0.0.192
+
+
 **Type Yes**
 
 Now we successfully login into the Applicaiton server
