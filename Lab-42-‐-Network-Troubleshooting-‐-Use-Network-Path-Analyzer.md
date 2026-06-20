@@ -38,16 +38,25 @@ Network Path Analyzer via Networking > Network Command Center > Network Path Ana
 
 Give Source Ip (bastion-server) private IP 
 
-<img width="1420" height="637" alt="image" src="https://github.com/user-attachments/assets/c8b5857d-2e6b-456b-ad4d-80150e05f6cd" />
-
+<img width="1712" height="688" alt="Screenshot 2026-06-20 212738" src="https://github.com/user-attachments/assets/39268d6f-5e4f-4da1-b69b-184a9519ca80" />
 Give Destination IP (app-server) Private IP
 
-<img width="1732" height="607" alt="image" src="https://github.com/user-attachments/assets/764b2dfe-ac22-4204-ba2c-89ee9676f897" />
+<img width="1287" height="612" alt="Screenshot 2026-06-20 212805" src="https://github.com/user-attachments/assets/3a3ea97b-c0e0-4eb4-b765-ed97a44b07c8" />
 
 then choose the option bi-directional and then run the analysis.
 
-<img width="1838" height="803" alt="image" src="https://github.com/user-attachments/assets/bfa91ace-29aa-4fb2-a1bd-6d4c8cef0eea" />
-<img width="872" height="660" alt="image" src="https://github.com/user-attachments/assets/3c956899-a7cf-4dde-a7ef-4dd08a627f1b" />
+<img width="1837" height="763" alt="Screenshot 2026-06-19 200906" src="https://github.com/user-attachments/assets/d6609ed1-d36b-4d11-8333-0fddfb2668d8" />
+
+
+<img width="1472" height="592" alt="image" src="https://github.com/user-attachments/assets/f3c4caca-e054-4089-8338-1449140fa001" />
+
+<img width="590" height="555" alt="image" src="https://github.com/user-attachments/assets/bceabbaa-e346-4876-931b-a65199d5ded1" />
+
+<img width="1722" height="435" alt="image" src="https://github.com/user-attachments/assets/7307347b-a4ff-439f-9344-197726aa3aaf" />
+
+<img width="1482" height="377" alt="image" src="https://github.com/user-attachments/assets/1636b43f-141b-4e37-b0dd-a7a49fb5edc6" />
+
+<img width="1617" height="372" alt="image" src="https://github.com/user-attachments/assets/46726857-820f-425a-bd02-65a5e8a46049" />
 
 
 
