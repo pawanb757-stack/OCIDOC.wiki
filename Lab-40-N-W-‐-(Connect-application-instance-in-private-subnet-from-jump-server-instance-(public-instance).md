@@ -52,6 +52,26 @@ All administrators use one secure entry point.
 <img width="1587" height="546" alt="image" src="https://github.com/user-attachments/assets/2f8175f3-b890-4115-8948-1c61127d86a9" />
 <img width="1471" height="647" alt="image" src="https://github.com/user-attachments/assets/6a1b799f-7b8f-4700-bdac-7f5ef99998eb" />
 
+**1. let's Configure Ingress Rules on the Private Subnet**
+
+To allow communication from the Jump Server to the Application Instance, add the Ingress Rules in the Security List associated with the Private Subnet.
+
+Allow ICMP traffic from the Public Subnet CIDR for Ping validation.
+
+Allow TCP Port 22 (SSH) from the Public Subnet CIDR for SSH connectivity.
+
+<img width="1577" height="502" alt="image" src="https://github.com/user-attachments/assets/adb540c4-b801-4ce3-9792-6f12c7f45184" />
+
+**2.Configure Egress Rules on the Public Subnet**
+
+To allow outbound communication from the Jump Server to the Application Instance, add the Egress Rule in the Security List associated with the Public Subnet.
+
+ To Allow ICMP traffic to the Private Subnet CIDR for Ping connectivity
+
+To Allow TCP Port 22 (SSH) to the Private Subnet CIDR for SSH connectivity.
+
+<img width="1487" height="501" alt="image" src="https://github.com/user-attachments/assets/1760b69e-53aa-448d-b3e3-59780368a7d4" />
+
 
 Login to Jump Server via putty.
 
