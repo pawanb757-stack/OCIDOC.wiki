@@ -44,7 +44,7 @@ Now Create  new file Name instance.tf and priv.prem
 
 Next we copy the all the script and paste here in the instance.tf and also in the provider of the script we give some details like
 
-auth,tenancy_ocid,user_ocid,fingerprint,private_key_path ,region       
+**auth,tenancy_ocid,user_ocid,fingerprint,private_key_path ,region       **
 
 <img width="1000" height="527" alt="Screenshot 2026-06-24 130413" src="https://github.com/user-attachments/assets/ef00f36f-03ef-4800-8b11-4d3d6e45586f" />
 <img width="1650" height="631" alt="Screenshot 2026-06-24 134421" src="https://github.com/user-attachments/assets/3e292fb1-4915-4116-9493-85dd201650e2" />
@@ -68,8 +68,53 @@ Ones all the details filled than we go for next step
 
 **4. Create Instance (VM) by Code Editor**
 
+<img width="1207" height="197" alt="image" src="https://github.com/user-attachments/assets/a8ed0832-4180-4a4f-ab7d-e55eba21302e" />
 
+First we open it in to the integrated Terminal
 
+<img width="702" height="450" alt="Screenshot 2026-06-24 134515" src="https://github.com/user-attachments/assets/99df4f61-7b68-4058-aa8f-cdd8e5b0237c" />
 
+### First command for initialization of terraform software                  
+                            
+
+                          terraform init
+
+<img width="1068" height="163" alt="Screenshot 2026-06-24 135142" src="https://github.com/user-attachments/assets/b4602bc9-20e1-476c-aac1-9de761f999ee" />
+
+### Second Command for Plan, for Showing the over all plan for instance creation
+
+                        terraform plan
+
+<img width="1402" height="485" alt="image" src="https://github.com/user-attachments/assets/5bdcc799-0e61-432d-91f1-af5c3a07e564" />
+<img width="1377" height="606" alt="image" src="https://github.com/user-attachments/assets/bc09e02e-462e-4dc1-b914-facbd52702cf" />
+<img width="1247" height="537" alt="image" src="https://github.com/user-attachments/assets/ecb147d2-0893-4451-924c-6e081db0f171" />
+<img width="1372" height="215" alt="Screenshot 2026-06-24 135946" src="https://github.com/user-attachments/assets/06bf3c30-ac3e-462c-a9c7-6ad4c8a3e0f8" />
+
+### third command Apply, for Create instance
+
+                        terraform apply
+and press "Yes"
+
+<img width="1523" height="407" alt="Screenshot 2026-06-24 140415" src="https://github.com/user-attachments/assets/d073f06e-3b15-4a88-91fa-2141f51d4c1b" />
+
+After  this command our instance created by terraform
+
+<img width="1568" height="500" alt="Screenshot 2026-06-24 140507" src="https://github.com/user-attachments/assets/7a2249d5-44ad-4d4f-9715-852a66a96cc7" />
+
+We successfully login in to the newly created instance or server by terraform
+
+<img width="775" height="245" alt="image" src="https://github.com/user-attachments/assets/1b27753b-ef29-42bf-87d1-6f318c81f76b" />
+
+ ## Destroy the Instance via Terraform
+
+###  To Destroy the instance use command
+
+                             terraform destroy
+   
+Next Press "yes"
+
+<img width="1502" height="353" alt="Screenshot 2026-06-24 141452" src="https://github.com/user-attachments/assets/743f261d-6721-4e30-9497-ffc30f0afc08" />
+<img width="1530" height="382" alt="Screenshot 2026-06-24 141537" src="https://github.com/user-attachments/assets/785d4856-14d6-49da-9009-f6e86eb6d44f" />
+<img width="1558" height="493" alt="Screenshot 2026-06-24 141338" src="https://github.com/user-attachments/assets/c82a51e9-1590-433a-bcf5-5ea82a4030f8" />
 
 
