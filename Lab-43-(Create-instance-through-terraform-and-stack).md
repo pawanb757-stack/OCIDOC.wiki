@@ -44,7 +44,11 @@ Now Create  new file Name instance.tf and priv.prem
 
 Next we copy the all the script and paste here in the instance.tf and also in the provider of the script we give some details like
 
-**auth,tenancy_ocid,user_ocid,fingerprint,private_key_path ,region       **
+**auth,tenancy_ocid,user_ocid,fingerprint,private_key_path ,region  **
+
+
+<img width="1067" height="197" alt="image" src="https://github.com/user-attachments/assets/3ec59304-1a85-42bd-9560-a9f8d1373a23" />
+
 
 <img width="1000" height="527" alt="Screenshot 2026-06-24 130413" src="https://github.com/user-attachments/assets/ef00f36f-03ef-4800-8b11-4d3d6e45586f" />
 <img width="1650" height="631" alt="Screenshot 2026-06-24 134421" src="https://github.com/user-attachments/assets/3e292fb1-4915-4116-9493-85dd201650e2" />
