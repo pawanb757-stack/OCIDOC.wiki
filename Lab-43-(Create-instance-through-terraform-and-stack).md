@@ -47,14 +47,14 @@ Next we copy the all the script and paste here in the instance.tf and also in th
 **auth,tenancy_ocid,user_ocid,fingerprint,private_key_path ,region  **
 
 
-provider "oci" { 
-    auth                = "APIKey" 
-    tenancy_ocid        = "ocid1.tenancy.oc1..aaaaaaaamfnmv4ola7zjuktdzg6xk3v4jc7aig4qq2t6pzjcrhzlyikiamra"
-    user_ocid           = "ocid1.user.oc1..aaaaaaaa4xlohjhqtrkxoiczs3ciwonklen4t2u6vwl24qiba6by7k4f35fq"
-    fingerprint         = "0f:43:4e:14:29:d0:d9:f1:46:49:f5:23:07:85:c3:46"
-    private_key_path    = "priv.pem"
-    region              = "eu-frankfurt-1"
-}
+                                 provider "oci" { 
+                                             auth                = "APIKey" 
+                                             tenancy_ocid        = "ocid1.tenancy.oc1..aaaaaaaamfnmv4ola7zjuktdzg6xk3v4jc7aig4qq2t6pzjcrhzlyikiamra"
+                                             user_ocid           = "ocid1.user.oc1..aaaaaaaa4xlohjhqtrkxoiczs3ciwonklen4t2u6vwl24qiba6by7k4f35fq"
+                                              fingerprint         = "0f:43:4e:14:29:d0:d9:f1:46:49:f5:23:07:85:c3:46"
+                                             private_key_path    = "priv.pem"
+                                             region              = "eu-frankfurt-1"
+                                  }
 
 
 <img width="1067" height="197" alt="image" src="https://github.com/user-attachments/assets/3ec59304-1a85-42bd-9560-a9f8d1373a23" />
