@@ -70,15 +70,34 @@ Define the oci_core_instance resource. This allows the compute instance configur
 
 **Now create development enviorment**
 
+Create a new folder named **dev**. This folder contains the Terraform configuration for the Development environment.
 
+<img width="315" height="257" alt="image" src="https://github.com/user-attachments/assets/1a23fff3-c46e-46d2-9e9e-b73c8070edd2" />
 
+Create the provider.tf File inside the dev folder  for Configure the OCI Terraform provider by specifying the required authentication details to connect to Oracle Cloud Infrastructure.
+
+<img width="311" height="126" alt="image" src="https://github.com/user-attachments/assets/367da75c-7169-4bcf-a20c-c621f2dc4c6c" />
+<img width="1135" height="255" alt="image" src="https://github.com/user-attachments/assets/1ac28f58-93d6-40be-82c4-3dd6aca6185e" />
+
+Create the instance.tf file inside the dev folder.
+
+Use the module block to reference the reusable Terraform module located in the **module_instance **folder and provide the required input values for the Development environment. in the the instance.tf file The module configuration includes Module source path, Display name, OCPUs ,Memory.
+
+<img width="332" height="126" alt="image" src="https://github.com/user-attachments/assets/27206f43-7d0a-4fcd-8bb5-8ed91a6770f2" />
+
+<img width="752" height="282" alt="image" src="https://github.com/user-attachments/assets/e0749712-cac2-40e5-ad2e-d7fc8c39cf26" />
+ 
+now right click on dev file and click on Integrated Terminal and then run the following command to initialize the Terraform working directory.
 
 
                    terraform init
 
 <img width="1115" height="287" alt="image" src="https://github.com/user-attachments/assets/119d7173-3f76-4f84-8b1a-f77f7330b58a" />
  
-     terraform plan
+      terraform plan
+
+This command displays the resources that Terraform will create without making any changes.
+
 
 <img width="1452" height="266" alt="image" src="https://github.com/user-attachments/assets/299ff6c0-f100-47d9-b01d-2ae9b456e438" />
 
@@ -86,16 +105,22 @@ Define the oci_core_instance resource. This allows the compute instance configur
 <img width="1142" height="285" alt="image" src="https://github.com/user-attachments/assets/6580c170-d3f4-4053-96ec-6e18eb17de39" />
 <img width="1372" height="217" alt="image" src="https://github.com/user-attachments/assets/a0ff0999-9eb3-41d3-8fc9-8be848190f18" />
          
+ the Terraform configuration to create the OCI Compute Instance.
+                  
+           terraform apply
 
-                   terraform apply
+type:      yes
 
 <img width="1390" height="89" alt="image" src="https://github.com/user-attachments/assets/205bf137-1b6d-49f6-9145-0df007c392d2" />
 
-now instance create
+
+After the terraform apply now instance create successfully.
+
 <img width="1547" height="482" alt="image" src="https://github.com/user-attachments/assets/cbf80d28-250b-4e08-813e-721849eabf45" />
 
           
- **only the Compute Instance without affecting other Terraform-managed resources, run the following command**
+
+ **only the Compute Instance without affecting other Terraform-managed resources, run the following command  and destroy the instance**
 
                 terraform destroy -target=module.dev_instance.oci_core_instance.generated_oci_core_instance
 
