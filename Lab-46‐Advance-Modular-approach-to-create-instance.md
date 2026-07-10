@@ -135,6 +135,38 @@ Keep the provider.tf file only inside the env folder. Remove it from the instanc
 13.Review the Execution Plan
 
           terraform plan
+<img width="1372" height="255" alt="image" src="https://github.com/user-attachments/assets/606c24f4-0b2a-4d23-b16d-2f66902b38a0" />
+
+<img width="1432" height="285" alt="image" src="https://github.com/user-attachments/assets/9a8f452c-5395-486f-9dc6-3f383fb0f49b" />
+
+<img width="701" height="306" alt="image" src="https://github.com/user-attachments/assets/f587c677-201c-4145-9f66-afb29fb5ce9d" />
+
+<img width="1382" height="337" alt="image" src="https://github.com/user-attachments/assets/a385571c-15f5-423d-841f-387a1d30b38c" />
+
+<img width="820" height="292" alt="image" src="https://github.com/user-attachments/assets/710533eb-05c7-4a55-a948-550f1f955b5d" />
+
+<img width="1370" height="217" alt="image" src="https://github.com/user-attachments/assets/d596abea-1cdc-4149-b20d-da9813bca6ec" />
+
+   
+14.        terraform apply
+
+<img width="1515" height="322" alt="image" src="https://github.com/user-attachments/assets/1006c03b-dd67-485c-9e99-629408320a97" />
+<img width="1491" height="317" alt="image" src="https://github.com/user-attachments/assets/e425c676-edc7-499b-847c-ce7bbd24fbe3" />
+
+15. verify instance
+<img width="1532" height="312" alt="image" src="https://github.com/user-attachments/assets/9a8761ae-4472-4a87-b06f-875c33b93131" />
+
+
+16.Destroy the instance
+
+   terraform destroy
+
+<img width="1502" height="262" alt="image" src="https://github.com/user-attachments/assets/029671f2-fae0-4a94-a275-42ffdf27f934" />
+<img width="1487" height="316" alt="image" src="https://github.com/user-attachments/assets/961037d7-d3f3-4b04-aab7-ffef3055dedf" />
+
+
+17.instance verify terminate.
+<img width="1547" height="301" alt="image" src="https://github.com/user-attachments/assets/2db57b55-7b26-4eb9-bc57-8d26a138cb03" />
 
 
 
