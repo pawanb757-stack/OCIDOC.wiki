@@ -165,7 +165,7 @@ Keep the provider.tf file only inside the env folder. Remove it from the instanc
 <img width="1487" height="316" alt="image" src="https://github.com/user-attachments/assets/961037d7-d3f3-4b04-aab7-ffef3055dedf" />
 
 
-17.instance verify terminate.
+17.Let's  verify instance terminate from consol.
 <img width="1547" height="301" alt="image" src="https://github.com/user-attachments/assets/2db57b55-7b26-4eb9-bc57-8d26a138cb03" />
 
 
