@@ -109,17 +109,28 @@ This file is used to define values for Terraform input variables, allowing envir
 
 
 inst_var = {
-        instance1 = {
-            prod_display_name  = "prod_instance"
-            prod_memory_in_gbs = "12"
-            prod_ocpus         = "1"
-                    }
+        
+                  instance1 = {
+            
+                     prod_display_name  = "prod_instance"
+             
+                      prod_memory_in_gbs = "12"
+           
+                            prod_ocpus         = "1"
+                   
+                      }
 
-        instance2 = {
-            prod_display_name  = "prod2_instance"
-            prod_memory_in_gbs = "24"
-            prod_ocpus         = "2"
-                    }
+       
+
+                   instance2 = {
+            
+                        prod_display_name  = "prod2_instance"
+           
+                        prod_memory_in_gbs = "24"
+            
+                        prod_ocpus         = "2"
+                  
+                 }
     }
 
 
