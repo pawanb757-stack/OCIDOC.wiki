@@ -108,9 +108,10 @@ This file is used to define values for Terraform input variables, allowing envir
 
 
 
-inst_var = {
+          inst_var = {
         
-                  instance1 = {
+                
+               instance1 = {
             
                      prod_display_name  = "prod_instance"
              
