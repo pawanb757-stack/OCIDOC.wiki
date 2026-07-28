@@ -46,5 +46,7 @@ Fault Domain (FD) is a logical grouping of hardware within an Availability Domai
 
 <img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/fce24875-23cf-4e69-8b89-0f58fb171b78" />
 
+<img width="1402" height="1122" alt="image" src="https://github.com/user-attachments/assets/5f136335-500d-4c67-acd4-ed605fd7c795" />
+
 
 
