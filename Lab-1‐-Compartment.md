@@ -34,6 +34,8 @@ Step 8 - Give the name of the service, description, and parent. Hit the create c
 Step 9 - Create one more service, and then it can be seen under the child compartment we created, i.e. 'Amazon'
 <img width="1895" height="688" alt="image" src="https://github.com/user-attachments/assets/3aac8a49-9d72-485c-abdb-f6bfce668944" />
 
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/6fb298a3-bdba-452a-93df-e90e46e4f9e4" />
+
 
 
 
