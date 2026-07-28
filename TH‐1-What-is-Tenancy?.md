@@ -2,6 +2,11 @@
 
 Tenancy means the legal right to occupy or use someone else’s property (like a house, shop, or land) for a period of time, usually in exchange for rent. It does not give full ownership, only possession and use under agreed terms between landlord and tenant. For example, if you rent a flat in Dhanbad for ₹10,000 per month under a one-year agreement, you are a tenant and your tenancy lasts for that year.
 
+
+
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/b622807a-0604-4baf-804d-351a46754b12" />
+
+
 # Examples of Tenancy
 
 - Pawan rents a 2BHK apartment in Dhanbad for 11 months.
