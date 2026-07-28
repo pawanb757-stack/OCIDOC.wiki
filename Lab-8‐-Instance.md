@@ -1,7 +1,7 @@
 # What is Instance?
 An Instance in Oracle Cloud Infrastructure (OCI) is essentially a virtual or physical computer hosted in the cloud. Think of it as a remote server that you can rent to run applications, host websites, or process data without having to buy and maintain the physical hardware yourself.
 
-<img width="1402" height="1122" alt="image" src="https://github.com/user-attachments/assets/3c772a41-0fa2-4d28-aa9f-5c37c962492a" />
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/b53c94c5-0daf-4080-964d-5b1855b068d5" />
 
 
 
