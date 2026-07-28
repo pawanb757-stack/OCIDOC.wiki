@@ -37,6 +37,7 @@ means using Oracle’s data centers and services instead of running everything o
 
 <img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/9a50a02b-d8e3-408e-af9c-83a055b032b0" />
 
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/a7eb2e54-f4de-4559-a874-206979d3191e" />
 
 
 
