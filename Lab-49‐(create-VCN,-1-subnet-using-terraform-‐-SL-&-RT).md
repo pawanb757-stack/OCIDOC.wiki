@@ -1,21 +1,18 @@
-ocid1.ormstack.oc1.eu-frankfurt-1.amaaaaaabjoaylqahhfpttm4x24hkgnvqfyqtpup562e3me4dsghbpwjojnq
 
 1.Create vcn stack file for terraform
 
 Create VCN from oci console
-
-<img width="1890" height="712" alt="image" src="https://github.com/user-attachments/assets/8f0ca79b-1f57-4715-87dd-5ba68a0e69c5" />
-
+<img width="1889" height="679" alt="image" src="https://github.com/user-attachments/assets/efa389d0-2fa0-4f92-ae5b-a81549d88cb7" />
 
    ##hard code from console     provider "oci" {}
 
-            resource "oci_core_vcn" "generated_oci_core_vcn" {
-	    cidr_blocks = ["10.0.1.0/24"]
-	    compartment_id = "ocid1.compartment.oc1..aaaaaaaaaozvb47xes2aftgfmxuddgdm2yul2h44k4wk3udhqsto6emvs6dq"
-	    display_name = "flipkart_vcn"
-	       dns_label = "flipkartvcn"
-	   is_ipv6enabled = "false"
-    }
+resource "oci_core_vcn" "generated_oci_core_vcn" {
+	cidr_blocks = ["10.0.0.0/16"]
+	compartment_id = "ocid1.compartment.oc1..aaaaaaaabqasxh5mr5l3qp7on3caypjpb6rlr4wh36rekb2h7my3iz6svmeq"
+	display_name = "terraform_vcn"
+	dns_label = "terraformvcn"
+	is_ipv6enabled = "false"
+}###ocid ocid1.ormstack.oc1.eu-frankfurt-1.amaaaaaabjoaylqapewrtwnrqiwk3po74wgmbgfd6rthibdd4xdd2qygk6hq
 
 Stack details and download the Terraform configuration.
 
