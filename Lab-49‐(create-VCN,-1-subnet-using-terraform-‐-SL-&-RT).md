@@ -149,11 +149,11 @@ After completing the configuration, the project directory should be organized as
  
 ├── terraform_network_template/
 │   ├── vcn.tf
-│   ├── priv.pem
+│   ├── privkey.pem
 │   └── variable.tf
 │
 └── network/
-    ├── asus_vcn.tf
+    ├── flipkart_vcn.tf
     ├── provider.tf
     ├── terraform.tfvars
     └── variable.tf
@@ -197,5 +197,8 @@ Expected Result:
 Terraform provisions the resources successfully.
 
 A message similar to the following is displayed:
+
+<img width="1592" height="607" alt="image" src="https://github.com/user-attachments/assets/338f2949-d920-4c63-ab26-cd9a32e0b80f" />
+
 
     
