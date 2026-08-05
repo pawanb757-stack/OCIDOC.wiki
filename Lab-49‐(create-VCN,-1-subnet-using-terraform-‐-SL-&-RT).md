@@ -4,17 +4,9 @@
 Create VCN from oci console
 <img width="1889" height="679" alt="image" src="https://github.com/user-attachments/assets/efa389d0-2fa0-4f92-ae5b-a81549d88cb7" />
 
-   ##hard code from console     provider "oci" {}
-
-resource "oci_core_vcn" "generated_oci_core_vcn" {
-	cidr_blocks = ["10.0.0.0/16"]
-	compartment_id = "ocid1.compartment.oc1..aaaaaaaabqasxh5mr5l3qp7on3caypjpb6rlr4wh36rekb2h7my3iz6svmeq"
-	display_name = "terraform_vcn"
-	dns_label = "terraformvcn"
-	is_ipv6enabled = "false"
-}###ocid ocid1.ormstack.oc1.eu-frankfurt-1.amaaaaaabjoaylqapewrtwnrqiwk3po74wgmbgfd6rthibdd4xdd2qygk6hq
-
+ 
 Stack details and download the Terraform configuration.
+
 
 <img width="1542" height="532" alt="image" src="https://github.com/user-attachments/assets/5b16c732-c8c0-46bb-8d08-efd6dbb4e54c" />
 
@@ -81,9 +73,11 @@ Create and configure the following files inside the folder:
 
 flipkart_vcn.tf – Invoke the reusable terraform_network_template module and provide the required input variables.
 
-   module "network" {
-    source = "/home/pawanb757/terraform_network_template"
+  
 
+    module "network" {
+           
+              source = "/home/pawanb757/terraform_network_template"
     compartment_ocid = var.compartment_ocid
     vcn_name         = var.vcn_name
     vcn_cidr         = var.vcn_cidr
@@ -131,7 +125,9 @@ variables.tf – Define all input variables required by the root module.
       type        = bool
         }
 
-   terraform.tfvars – Specify the values for all input variables declared in the root module.
+   
+
+terraform.tfvars – Specify the values for all input variables declared in the root module.
 
             vcn_cidr         = "10.0.1.0/24"
             compartment_ocid =  "ocid1.compartment.oc1..aaaaaaaaaozvb47xes2aftgfmxuddgdm2yul2h44k4wk3udhqsto6emvs6dq"
@@ -147,27 +143,28 @@ After completing the configuration, the project directory should be organized as
 
        
  
-├── terraform_network_template/
-│   ├── vcn.tf
-│   ├── privkey.pem
-│   └── variable.tf
-│
-└── network/
-    ├── flipkart_vcn.tf
-    ├── provider.tf
-    ├── terraform.tfvars
-    └── variable.tf
+          ├── terraform_network_template/
+          
+            │   ├── vcn.tf
+            │   ├── privkey.pem
+            │   └── variable.tf
+            │
+            └── network/
+             ├── flipkart_vcn.tf
+             ├── provider.tf
+             ├── terraform.tfvars
+             └── variable.tf
 
 <img width="307" height="292" alt="image" src="https://github.com/user-attachments/assets/ce427762-f934-42f2-8d6e-8c680b391d84" />
 
 Now open code editor Right-click the network folder in the Explorer pane Select Open in Integrated Terminal.
 
-Initialize Terraform
+               Initialize Terraform
 
  Initialize the Terraform working directory. This command downloads the required provider plugins and prepares the project for deployment.
 
        
-   terraform init
+            terraform init
 
 
 Review the Terraform Execution Plan
@@ -219,13 +216,13 @@ Module Folder Structure:
 
                         resource "oci_core_security_list" "flipkart_security_list" {
 
-                            compartment_id = var.compartment_ocid
+                        compartment_id = var.compartment_ocid
 
-                                    vcn_id = oci_core_vcn.generated_oci_core_vcn.id
+                                vcn_id = oci_core_vcn.generated_oci_core_vcn.id
 
-                              display_name = var.security_list_name
+                          display_name = var.security_list_name
 
-                              defined_tags = var.defined_tags
+                          defined_tags = var.defined_tags
 
   
                          # Ingress Rule - SSH from Hub VCN
@@ -249,7 +246,7 @@ Module Folder Structure:
                      }
 
  
-                # Ingress Rule - Allow Internal VCN Communication
+ Ingress Rule - Allow Internal VCN Communication
 
 
                     ingress_security_rules {
@@ -281,39 +278,46 @@ Module Folder Structure:
         }
 
     }
-          route_table.tf – Configure the OCI Route Table resource.
+
+
+ route_table.tf – Configure the OCI Route Table resource.
 
        resource "oci_core_route_table" "flipkart_route_table" {
 
-          compartment_id = var.compartment_ocid
+       compartment_id = var.compartment_ocid
 
-         vcn_id = oci_core_vcn.generated_oci_core_vcn.id
+               vcn_id = oci_core_vcn.generated_oci_core_vcn.id
 
-           display_name = var.route_table_name
+         display_name = var.route_table_name
 
       }
-  subnet.tf – Configure the OCI Private Subnet resource.
+ 
 
-resource "oci_core_subnet" "flipkart_private_subnet" {
+subnet.tf – Configure the OCI Private Subnet resource.
 
-  for_each                  = var.subnets
+       
 
-         compartment_id            = var.compartment_ocid
+        resource "oci_core_subnet" "flipkart_private_subnet" {
 
-        vcn_id                     = oci_core_vcn.generated_oci_core_vcn.id
+                         for_each  = var.subnets
 
-        display_name               = each.value.display_name
+                   compartment_id = var.compartment_ocid
 
-         cidr_block                 = each.value.cidr_block
+                          vcn_id  = oci_core_vcn.generated_oci_core_vcn.id
 
-         dns_label                  = each.value.dns_label
+                     display_name = each.value.display_name
 
-         prohibit_public_ip_on_vnic = each.value.prohibit_public_ip_on_vnic
+                       cidr_block = each.value.cidr_block
 
-          route_table_id             = oci_core_route_table.flipkar_route_table.id
+                         dns_label = each.value.dns_label
 
-          security_list_ids          = [
-                 oci_core_security_list.flipkart_security_list.id
+        prohibit_public_ip_on_vnic = each.value.prohibit_public_ip_on_vnic
+
+                   route_table_id = oci_core_route_table.flipkar_route_table.id
+
+                security_list_ids  = [
+                
+             oci_core_security_list.flipkart_security_list.id
       ]
 
     }
@@ -330,35 +334,35 @@ The existing VCN variables remain unchanged.
 Add the following variables.
 
            variable "security_list_name" {
-         description = "Security List Name"
-        type        = string
-       }
+             description = "Security List Name"
+             type        = string
+              }
 
-      variable "route_table_name" {
-    description = "Route Table Name"
-     type        = string
-   }
+          variable "route_table_name" {
+            description = "Route Table Name"
+            type        = string
+             }
 
-   variable "ssh_source_1" {
-  description = "First SSH Source CIDR"
-  type        = string
-  }
+          variable "ssh_source_1" {
+           description = "First SSH Source CIDR"
+           type        = string
+            }
 
-   variable "ssh_source_2" {
-   description = "Second SSH Source CIDR"
-  type        = string
-    }
+          variable "ssh_source_2" {
+          description = "Second SSH Source CIDR"
+          type        = string
+          }
 
-      variable "subnets" {
-  description = "Subnet Configuration"
-   }
+           variable "subnets" {
+         description = "Subnet Configuration"
+        }
     
  **Update the Root Module**
 Navigate to the existing network directory and update the following Terraform configuration files to incorporate the new network resources and variable definitions:
 
-  vcn_network/
+    vcn_network/
     ├── flipkart_network.tf
-     ├── variable.tf
+    ├── variable.tf
     └── terraform.tfvars
 
 
@@ -367,13 +371,14 @@ Modify the amazon_network.tf file to extend the reusable terraform_network_templ
 
 Add the following input variables to support the creation and configuration of the Security List, Route Table, and Private Subnet resources.
 
-security_list_name = var.security_list_name
-route_table_name   = var.route_table_name
+            security_list_name = var.security_list_name
+            route_table_name   = var.route_table_name
 
-ssh_source_1       = var.ssh_source_1
-ssh_source_2       = var.ssh_source_2
+             ssh_source_1       = var.ssh_source_1
+             ssh_source_2       = var.ssh_source_2
 
-subnets            = var.subnets
+                        subnets = var.subnets
+
 These variables enable the module to provision and manage the additional networking components in a reusable and configurable manner.
 
 
@@ -385,29 +390,31 @@ The existing VCN-related variables remain unchanged.
 
 Add the following variable definitions to support the configuration of the Security List, Route Table, and Private Subnet resources in the root module. These variables will be passed to the reusable terraform_network_template module during deployment.
 
-     variable "security_list_name" {
-      description = "Security List Name"
-      type        = string
-    }
+         variable "security_list_name" {
+          description = "Security List Name"
+           type        = string
+           }
 
-    variable "route_table_name" {
-     description = "Route Table Name"
-     type        = string
-   }
+        variable "route_table_name" {
+         description = "Route Table Name"
+         type        = string
+        }
 
-   variable "ssh_source_1" {
-    description = "First SSH Source CIDR"
-    type        = string
-  }
+        variable "ssh_source_1" {
+        description = "First SSH Source CIDR"
+        type        = string
+      }
 
-    variable "ssh_source_2" {
-    description = "Second SSH Source CIDR"
-     type        = string
-  }
+       variable "ssh_source_2" {
+       description = "Second SSH Source CIDR"
+       type        = string
+      }
 
-  variable "subnets" {
-  description = "Subnet Configuration"
-  }
+       variable "subnets" {
+       description = "Subnet Configuration"
+     }
+
+
 
 
 **Update terraform.tfvars**
