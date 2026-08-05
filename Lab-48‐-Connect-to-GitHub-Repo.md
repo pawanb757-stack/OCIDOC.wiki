@@ -1,4 +1,8 @@
 
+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
+
+
+
 se;ect your github profile name
 
          git config --global user.name "Your Name" 
