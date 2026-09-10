@@ -160,3 +160,32 @@ Port 80 should be in the LISTEN state.
 
 
 
+
+
+Provisioning Multi-Tier Subnets, Route Tables, and Custom Security Lists
+
+<img width="1549" height="625" alt="image" src="https://github.com/user-attachments/assets/1ae04c85-aa12-4129-9b81-8e2fe97456e3" />
+
+
+Created a dedicated route table and custom security list for each subnet and attached them to their respective subnets.
+
+<img width="1540" height="562" alt="image" src="https://github.com/user-attachments/assets/65bb472f-e1d6-4b06-b9a5-62abaf2ee093" />
+
+<img width="1572" height="606" alt="image" src="https://github.com/user-attachments/assets/6f22d16c-c10d-41ef-9a00-b0ad73b99ad8" />
+
+
+Private subnet
+a) custom SL of pvt subnet(amazon spoke vcn)
+
+
+<img width="1532" height="550" alt="image" src="https://github.com/user-attachments/assets/4ac4b4d6-4de7-4fc8-aa7c-aff15732ed74" />
+
+
+b) custom RT of pvt subnet
+
+<img width="1501" height="535" alt="image" src="https://github.com/user-attachments/assets/11e19663-00db-48b8-9636-2f4c60c272ee" />
+
+private subnet(amazon vcn)
+
+<img width="1057" height="535" alt="image" src="https://github.com/user-attachments/assets/cad37841-f1da-452e-8853-22e10944a536" />
+
