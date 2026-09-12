@@ -191,4 +191,21 @@ b) custom RT of pvt subnet
 
 <img width="1501" height="535" alt="image" src="https://github.com/user-attachments/assets/11e19663-00db-48b8-9636-2f4c60c272ee" />
 
+# Create Load balancer in spoke network
+
+<img width="952" height="577" alt="image" src="https://github.com/user-attachments/assets/654d9771-f24a-4aea-989e-e2dfea2a8164" />
+<img width="1632" height="507" alt="image" src="https://github.com/user-attachments/assets/853c6279-6976-4e64-9c8d-fa9e6f6e54ee" />
+<img width="1742" height="602" alt="image" src="https://github.com/user-attachments/assets/48a15fc6-9992-4d03-88b7-ac631e3209d5" />
+<img width="1140" height="367" alt="image" src="https://github.com/user-attachments/assets/077e7eac-c1a9-4556-85cf-23b1a97788c8" />
+<img width="1295" height="240" alt="image" src="https://github.com/user-attachments/assets/e86b9249-3fe8-45af-b5c8-80c713165c3f" />
+<img width="1722" height="582" alt="image" src="https://github.com/user-attachments/assets/19f452c2-ab47-4575-a4b7-f65e3197b02a" />
+<img width="1911" height="542" alt="image" src="https://github.com/user-attachments/assets/4300f791-fc2f-497b-b39a-5d4d3a696447" />
+<img width="1317" height="490" alt="image" src="https://github.com/user-attachments/assets/9974235b-5bcb-4de4-ae37-dfdaf5c424be" />
+<img width="1482" height="536" alt="image" src="https://github.com/user-attachments/assets/f298b876-b434-44e4-81ee-77ef867b74e5" />
+<img width="1686" height="466" alt="image" src="https://github.com/user-attachments/assets/7d04baec-5e4a-4d2d-b369-40ac2c869c14" />
+<img width="1622" height="477" alt="image" src="https://github.com/user-attachments/assets/f54d1e11-c863-471a-9e52-533664a83f00" />
+<img width="1271" height="530" alt="image" src="https://github.com/user-attachments/assets/4dcf8731-3bf0-456b-b98b-208eee2740c6" />
+<img width="1541" height="677" alt="image" src="https://github.com/user-attachments/assets/d4edb701-5014-48d8-9e35-17178518a657" />
+<img width="902" height="620" alt="image" src="https://github.com/user-attachments/assets/36cee258-f16e-4b57-a823-b5c58c9a46c6" />
+
 
