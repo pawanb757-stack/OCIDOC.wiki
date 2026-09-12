@@ -162,6 +162,12 @@ Port 80 should be in the LISTEN state.
 
 
 
+
+
+private subnet(amazon vcn)
+
+<img width="1057" height="535" alt="image" src="https://github.com/user-attachments/assets/cad37841-f1da-452e-8853-22e10944a536" />
+
 Provisioning Multi-Tier Subnets, Route Tables, and Custom Security Lists
 
 <img width="1549" height="625" alt="image" src="https://github.com/user-attachments/assets/1ae04c85-aa12-4129-9b81-8e2fe97456e3" />
@@ -185,7 +191,4 @@ b) custom RT of pvt subnet
 
 <img width="1501" height="535" alt="image" src="https://github.com/user-attachments/assets/11e19663-00db-48b8-9636-2f4c60c272ee" />
 
-private subnet(amazon vcn)
-
-<img width="1057" height="535" alt="image" src="https://github.com/user-attachments/assets/cad37841-f1da-452e-8853-22e10944a536" />
 
