@@ -208,4 +208,16 @@ b) custom RT of pvt subnet
 <img width="1541" height="677" alt="image" src="https://github.com/user-attachments/assets/d4edb701-5014-48d8-9e35-17178518a657" />
 <img width="902" height="620" alt="image" src="https://github.com/user-attachments/assets/36cee258-f16e-4b57-a823-b5c58c9a46c6" />
 
+Now firewall should be disable
 
+<img width="850" height="520" alt="image" src="https://github.com/user-attachments/assets/39c02111-da8b-4201-ac3c-7706687bd857" />
+
+
+now health is ok
+
+<img width="1620" height="777" alt="image" src="https://github.com/user-attachments/assets/6ce9b8f1-4f58-4d0c-8eea-2f155b89d461" />
+
+let's give the public ip (130.162.53.215) of load balancer on browser lets check weather 3 tire is work or not.
+<img width="1900" height="938" alt="image" src="https://github.com/user-attachments/assets/6003982c-2a45-4ac7-bd35-9381fd720d64" />
+
+<img width="1801" height="631" alt="image" src="https://github.com/user-attachments/assets/8a2ea372-8320-4dd4-b669-b3a79a04e7b5" />
