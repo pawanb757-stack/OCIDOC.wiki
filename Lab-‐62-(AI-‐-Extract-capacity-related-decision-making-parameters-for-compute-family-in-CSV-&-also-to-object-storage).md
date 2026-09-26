@@ -1,37 +1,78 @@
-      I want to complete my OCI Compute capacity analysis lab in the **OCI Cloud Shell Code Editor**, not my local VS Code.
+       import os
+       import csv
+       import json
+       import oci
 
-     Please automate these steps:
+       config = oci.config.from_file()
+       identity_client = oci.identity.IdentityClient(config)
+        compute_client = oci.core.ComputeClient(config)
+      object_storage_client = oci.object_storage.ObjectStorageClient(config)
+       tenancy_id = config['tenancy']
+       target_name = 'St_practice3'
 
-     1. Open/use the OCI Cloud Shell Code Editor.
-     2. Create a project folder named `oci-compute-capacity-analysis`.
-     3. Create the Python file `oci_compute_capacity.py`.
-     4. Create a virtual environment and install the OCI Python SDK.
-     5. Use my existing `~/.oci/config` for authentication.
-     6. Collect ONLY OCI Compute shape/capacity data:
+        print('Fetching St_practice3 compartment...')
+       compartments = identity_client.list_compartments(
+    compartment_id=tenancy_id,
+    compartment_id_in_subtree=True,
+    access_level='ACCESSIBLE',
+     ).data
+          target = next((item for item in compartments if 'practice3' in item.name.lower() and item.lifecycle_state == 'ACTIVE'), None)
+       if target is None:
+       raise SystemExit(f'Active compartment not found: {target_name}')
 
-      * Shape name
-     * Shape family
-     * OCPU
-     * Memory
-     * Network bandwidth
-     * GPU/VPU
-     * Architecture
-      * Flexible shape details
-    7. Generate `oci_compute_capacity.csv`.
-    8. Store the CSV in an `output` folder.
-    9. Upload ONLY this CSV to my existing OCI Object Storage bucket using `put_object()`.
-    10. Do not collect or analyze Object Storage data.
-    11. Do not create, modify, or delete OCI resources. Only upload the CSV.
-    12. Verify that the CSV was uploaded successfully.
-    13. Create a simple README explaining the lab.
+    availability_domains = identity_client.list_availability_domains(tenancy_id).data
+        output_data = []
+      print(f'Extracting shapes for {target_name}...')
+        for ad in availability_domains:
+      try:
+         shapes = oci.pagination.list_call_get_all_results(
+            compute_client.list_shapes,
+            compartment_id=target.id,
+            availability_domain=ad.name,
+        ).data
+        for shape in shapes:
+            output_data.append({
+                'availability_domain': ad.name,
+                'compartment_name': target.name,
+                'compartment_id': target.id,
+                'shape_name': getattr(shape, 'shape', 'N/A'),
+                'ocpus': getattr(shape, 'ocpus', 'N/A'),
+                'memory_in_gbs': getattr(shape, 'memory_in_gbs', 'N/A'),
+            })
+    except oci.exceptions.ServiceError as error:
+        print(f'Skipping {ad.name}: {error.status}')
 
-   Use the correct OCI Python SDK APIs. Do not guess API attributes.
+        output_dir = 'output'
+        os.makedirs(output_dir, exist_ok=True)
+        csv_file_path = os.path.join(output_dir, 'oci_compute_capacity.csv')
+        fieldnames = ['availability_domain', 'compartment_name', 'compartment_id', 'shape_name', 'ocpus', 'memory_in_gbs']
+         with open(csv_file_path, mode='w', newline='', encoding='utf-8') as csv_file:
+         writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
+        writer.writeheader()
+       writer.writerows(output_data)
 
-<img width="1845" height="740" alt="image" src="https://github.com/user-attachments/assets/646f444c-3618-4243-a602-7feaf3450cdd" />
-
-
-Start from the project-folder creation and proceed step-by-step. If any information is required from me, ask only for that information.
-
-
-<img width="1166" height="740" alt="image" src="https://github.com/user-attachments/assets/4ae7b50b-c8e0-49e2-bbdf-461981867d17" />
-
+     bucket = 'oci-compute-capacity-analysis-1789827527-d8f0ed'
+    namespace = object_storage_client.get_namespace().data
+       with open(csv_file_path, 'rb') as csv_file:
+      object_storage_client.put_object(
+        namespace_name=namespace,
+        bucket_name=bucket,
+        object_name='oci_compute_capacity.csv',
+        put_object_body=csv_file,
+        content_type='text/csv',
+    )
+        verification = object_storage_client.head_object(namespace, bucket, 'oci_compute_capacity.csv')
+      print(json.dumps({
+    'compartment': target.name,
+    'compartment_id': target.id,
+    'row_count': len(output_data),
+    'csv': csv_file_path,
+    'bucket': bucket,
+    'object': 'oci_compute_capacity.csv',
+    'upload_status': verification.status,
+    'content_length': verification.headers.get('content-length'),
+         }, indent=2))
+     
+<img width="1831" height="597" alt="image" src="https://github.com/user-attachments/assets/7966ded1-2256-4d22-a0de-1eb51378db77" />
+<img width="1877" height="762" alt="image" src="https://github.com/user-attachments/assets/164c72af-7634-4dc7-b7c7-4e5fcb3339c5" />
+<img width="1882" height="615" alt="image" src="https://github.com/user-attachments/assets/255d4426-85c5-41dc-a7c9-7a0be3525fcd" />
