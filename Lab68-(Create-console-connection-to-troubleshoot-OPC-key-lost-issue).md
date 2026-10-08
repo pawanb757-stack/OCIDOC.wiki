@@ -1,117 +1,152 @@
-# Lab 68: Recover SSH access to an Oracle Linux instance using an OCI console connection
+# Lab 68: Get back into an Oracle Linux server when the SSH key is lost
 
-## Objective
+## What you will do
 
-Create a serial console connection to an OCI compute instance, boot Oracle Linux into a maintenance shell, add a replacement public key for the **opc** user, and verify SSH access.
+You will use OCI's browser-based serial console to open a repair screen, add a new login key, then check that you can sign in again. A serial console is a way to control the server from the OCI Console when normal SSH login does not work.
 
-## Scope and prerequisites
+**This procedure is for Oracle Linux 7/8, Oracle Autonomous Linux 7/8, and Oracle Linux Cloud Developer 8. Do not use these boot steps for Ubuntu or another Linux version.**
 
-This procedure is for Oracle Linux 7.x/8.x, Oracle Autonomous Linux 7.x/8.x, and Oracle Linux Cloud Developer 8.x. The GRUB steps follow Oracle's documented maintenance-mode procedure. Other distributions, including Ubuntu, use different recovery steps.
+> **Before you start:** Restarting the server briefly interrupts anyone using it. Make sure that is okay. Keep your new private key secret. You will paste only the public key into the server.
 
-You need:
+## Before you begin
 
-- An OCI user with permission to view the instance and create/delete instance console connections.
-- Access to the instance details page and permission to reboot it.
-- A new SSH key pair. Keep the **private key** on your workstation and never paste it into OCI or the instance. Only the public key is added to authorized_keys.
-- A way to connect to the serial console: OCI Cloud Shell (serial console only) or a local SSH client. A local serial-console connection requires an RSA key pair. For PuTTY/PowerShell on Windows, follow OCI's Windows-specific instructions.
+You need access to the OCI Console and permission to restart this server. Keep this page open so you can follow it in order. The screenshots are placed next to the steps they show.
 
-> Rebooting interrupts the instance. Schedule recovery appropriately. The init=/bin/bash change applies to this boot only.
+This guide uses **Cloud Shell**, which runs in your browser and is usually the simplest option. If you already use a local serial-console connection, you can use that instead; see Oracle's instructions linked at the end.
 
-## 1. Create a replacement SSH key pair
+## Step 1 — Make a new login key on your Windows computer
 
-On Linux or macOS, generate a key (choose a passphrase if appropriate):
+Open **PowerShell** on your computer (not Cloud Shell). Copy this command, paste it into PowerShell, and press Enter:
 
-    ssh-keygen -t rsa -b 2048 -f ~/.ssh/oci-lab68-recovery
+    ssh-keygen -t rsa -b 2048 -f "$env:USERPROFILE\oci-lab68-recovery"
 
-Use ~/.ssh/oci-lab68-recovery.pub as the public key and ~/.ssh/oci-lab68-recovery as the private key. Keep the private key secure. If you already have a new key pair, use its .pub file instead.
+If it asks for a passphrase, you may press Enter twice to leave it blank for this lab. The command creates two files in your Windows user folder:
 
-The key used to authenticate the **console connection** is separate from the key you will install for the opc account. For Cloud Shell, OCI creates a temporary console key automatically. For a local connection, create/use an RSA console key and provide its public key when creating the console connection.
+- **oci-lab68-recovery** — private key. Keep this file secret. Do not paste or upload it.
+- **oci-lab68-recovery.pub** — public key. This is the one you will add to the server.
 
-## 2. Create and open the serial console connection
+Now copy the public key to your clipboard. In the same PowerShell window, run:
 
-In the OCI Console:
+    Get-Content "$env:USERPROFILE\oci-lab68-recovery.pub" | Set-Clipboard
 
-1. Open **Compute → Instances** and select the target instance.
-2. Open **Console connection** (under **Resources**, or in the **OS Management** tab, depending on the console layout).
-3. Choose one:
-   - **Launch Cloud Shell connection** to create/open a serial connection in Cloud Shell; or
-   - **Create local connection**, provide the public RSA console key, and create the connection. Wait for its state to become **Active**.
-4. For a local connection, use the connection's **Actions** menu to copy the command for your client (Linux/macOS or Windows), then run it with the corresponding private key. Verify the server host-key fingerprint against the value shown in OCI before accepting it.
-5. Keep the console session open. You should see the console connection notice. If using a local SSH session, press Enter to activate the console if needed.
+Leave PowerShell open. The public key is now ready to paste later. If your computer uses macOS or Linux, use ssh-keygen -t rsa -b 2048 -f ~/.ssh/oci-lab68-recovery instead, then copy the one-line text from the .pub file.
 
-## 3. Boot Oracle Linux into a maintenance shell
+## Step 2 — Open the server's console in OCI
 
-1. With the serial console connected, reboot the instance from the OCI Console.
-2. Interrupt the boot loader:
-   - **Oracle Linux / Autonomous Linux 8.x and Oracle Linux Cloud Developer 8.x:** during reboot, press **Esc** or **F5** repeatedly. If the UEFI Boot Manager appears, select **UEFI Oracle BlockVolume**, press Enter, then press Esc repeatedly until the GRUB menu appears. If boot messages have already started, reboot and try again.
-   - **Oracle Linux / Autonomous Linux 7.x:** when the GRUB menu appears, press an arrow key to stop the automatic boot.
-3. Highlight the top boot entry and press **e** to edit it.
-4. Find the line beginning with linuxefi (Oracle Linux/Autonomous Linux 7.x or 8.x) or linux (Oracle Linux Cloud Developer 8.x). Go to the end of that line, add a space, then add:
+1. In the OCI Console, choose **Compute**, then **Instances**.
+2. Click the server you need to repair.
+3. Find **Console connection**. It may be under **Resources** or on the **OS Management** tab.
+4. Click **Launch Cloud Shell connection**. If asked to replace an old console connection, confirm that choice. Cloud Shell opens at the bottom of the page.
+5. Click inside the Cloud Shell console area and press **Enter** once. Leave this window open.
+
+The screenshots below show the instance page and console connection controls. OCI's screen may look slightly different; look for the same labels.
+
+<img width="1872" height="832" alt="OCI instance and console connection screen, screenshot 1" src="https://github.com/user-attachments/assets/9a94cbe1-d0ee-4138-bccf-62a20452075f" />
+
+<img width="1535" height="615" alt="OCI console connection screen, screenshot 2" src="https://github.com/user-attachments/assets/a4844a1d-dd06-4af0-84da-402713aea75e" />
+
+<img width="1902" height="862" alt="OCI console connection screen, screenshot 3" src="https://github.com/user-attachments/assets/a673f71c-2eb3-42ce-b52e-e66d0526dffa" />
+
+## Step 3 — Restart the server and open the boot menu
+
+1. Keep Cloud Shell open. Go back to the OCI instance page and click **Reboot**. Confirm the reboot.
+2. Watch the Cloud Shell window while the server restarts. You need to stop the automatic start-up and open the boot menu:
+   - **Oracle Linux 8 / Autonomous Linux 8 / Cloud Developer 8:** right after reboot starts, press **Esc** or **F5** repeatedly. If you see **UEFI Boot Manager**, select **UEFI Oracle BlockVolume**, press Enter, then keep pressing Esc until the boot menu appears.
+   - **Oracle Linux 7 / Autonomous Linux 7:** when the boot menu appears, press an arrow key to stop the timer.
+3. In the boot menu, highlight the first item and press **e**. This opens the temporary edit screen.
+
+The following screenshots show the console during restart and the boot menu. The menu is only visible briefly; if it disappears, reboot and try again.
+
+<img width="1892" height="427" alt="Serial console during restart, screenshot 4" src="https://github.com/user-attachments/assets/af52556e-589b-49f8-a2d3-fe11a8f68af3" />
+
+<img width="1867" height="377" alt="Serial console boot output, screenshot 5" src="https://github.com/user-attachments/assets/1c432e98-7c44-62c4-aef9-8dd2134fae69" />
+
+<img width="892" height="367" alt="Oracle Linux boot menu, screenshot 6" src="https://github.com/user-attachments/assets/013f0689-149d-4459-8573-552c7f9a0a4b" />
+
+## Step 4 — Start the repair screen
+
+You should now see several lines of text. Find the long line that starts with **linuxefi** (Oracle Linux 7/8) or **linux** (Cloud Developer 8). Use the arrow keys to go to the very end of that line. Add one space, then type:
 
     init=/bin/bash
 
-5. Press **Ctrl+X** (or **F10**) to boot with the temporary change. A Bash maintenance shell should appear. This procedure is documented for Oracle Linux images; if the menu or line differs, stop and use the recovery guide for the exact image/version.
+Press **Ctrl+X** (or **F10**) to continue starting the server. Wait until a plain text prompt appears. This is the repair screen; it may look very different from Windows, but that is expected.
 
-## 4. Back up and add the replacement public key
+The next screenshot shows the repair prompt.
 
-At the Bash prompt, run:
+<img width="1145" height="492" alt="Oracle Linux repair shell prompt, screenshot 7" src="https://github.com/user-attachments/assets/1dd93064-bd22-49f8-86cb-a80f50093a52" />
+
+## Step 5 — Prepare the key file
+
+At the repair prompt, enter these commands **one at a time**, pressing Enter after each line:
 
     /usr/sbin/load_policy -i
-    /bin/mount -o remount,rw /
-    cd ~opc/.ssh
-    pwd
-    ls -la
 
-Confirm that pwd is /home/opc/.ssh (or the correct .ssh directory for the image) before changing files. Back up the current key file, then append the **single-line contents** of your new .pub file:
+    /bin/mount -o remount,rw /
+
+    cd ~opc/.ssh
+
+    pwd
+
+The last command should show /home/opc/.ssh. If it shows a different location or an error, stop here and ask your OCI administrator for help. Do not continue in a folder you do not recognize.
+
+The first two commands prepare the server so the key file can be safely updated. The screenshots below show this part of the repair.
+
+<img width="1225" height="701" alt="Prepare the key file in the repair shell, screenshot 8" src="https://github.com/user-attachments/assets/738f204a-95a8-492a-bfa6-7e0422ee0068" />
+
+## Step 6 — Save the old key and add the new one
+
+First make a dated backup of the current key list. At the prompt, enter this command and press Enter:
 
     cp -a authorized_keys "authorized_keys.bak.$(date +%Y%m%d-%H%M%S)"
-    printf '%s\n' 'PASTE_THE_COMPLETE_PUBLIC_KEY_LINE_HERE' >> authorized_keys
+
+You should return to the prompt without an error. This keeps a copy of the old login keys in case you need them later.
+
+Now add the new public key. The next command contains a placeholder. Replace **the words inside the single quotes** with the public key that you copied from PowerShell. Keep the single quotes. Paste the complete one-line key, beginning with ssh-rsa, then press Enter:
+
+    printf '%s\n' 'PASTE_YOUR_PUBLIC_KEY_HERE' >> authorized_keys
+
+Set the file permissions by entering these commands, one at a time:
+
     chown opc:opc authorized_keys
+
     chmod 700 /home/opc/.ssh
+
     chmod 600 authorized_keys
 
-Replace the placeholder with the entire line from oci-lab68-recovery.pub (it starts with a key type such as ssh-rsa). Do not paste the private key. Appending preserves existing authorized keys; the timestamped backup gives you a rollback copy.
+The screenshots below show the backup and key update. Your public key will be a long line of text; that is normal. **Never paste the private key.**
 
-If authorized_keys does not exist, or cp reports an error, stop and inspect the user home directory and image documentation rather than continuing blindly. The home path can vary by image.
+<img width="533" height="200" alt="Back up the existing authorized keys, screenshot 9" src="https://github.com/user-attachments/assets/91c06976-8eb6-4fe2-a751-d97997ca186f" />
 
-## 5. Reboot and verify access
+<img width="892" height="437" alt="Authorized keys folder, screenshot 10" src="https://github.com/user-attachments/assets/9dca1176-2798-4f51-9d6e-be2c4ef7b0e8" />
 
-1. Reboot from the maintenance shell:
+<img width="1912" height="302" alt="Add the replacement public key, screenshot 11" src="https://github.com/user-attachments/assets/1852541e-0344-4e84-af8d-c5bd27f078a9" />
 
-       /usr/sbin/reboot -f
+<img width="927" height="311" alt="Finish adding the replacement public key, screenshot 12" src="https://github.com/user-attachments/assets/2ce33af8-570e-498c-a655-cef91118d4a1" />
 
-2. Let the instance complete boot. From your workstation, test SSH using the matching private key and the instance's reachable IP address:
+## Step 7 — Restart normally and test the new key
 
-       ssh -i ~/.ssh/oci-lab68-recovery opc@INSTANCE_IP
+At the repair prompt, enter:
 
-Replace INSTANCE_IP with the instance's public IP, or use the appropriate private network path. Successful login as opc confirms the new key works. If SSH still fails, verify the username, IP/network path, key pair, and file ownership/permissions before making further changes.
+    /usr/sbin/reboot -f
 
-## 6. Close and clean up
+Wait for the server to restart fully. On your Windows computer, open a **new PowerShell** window and run this command, replacing SERVER_IP with the server's public IP address from the OCI instance page:
 
-- Exit the serial-console session (~. on a local SSH serial session, entered at the start of a new line; or exit in Cloud Shell).
-- In the instance's **Console connection** page, delete the temporary console connection when finished. This removes the console access resource; it does not delete the compute instance.
-- Keep the private key securely. Retain or remove the timestamped authorized_keys backup according to your recovery policy.
+    ssh -i "$env:USERPROFILE\oci-lab68-recovery" opc@SERVER_IP
 
-## References
+If asked whether to trust the server, type yes and press Enter. A successful sign-in means the new key works. If you cannot connect, stop and check the server IP and network access with your OCI administrator.
+
+The final screenshot shows an example of checking access after the reboot.
+
+<img width="1497" height="442" alt="Check the SSH login after reboot, screenshot 13" src="https://github.com/user-attachments/assets/51057ea9-c162-4f3f-806a-5250b8335b68" />
+
+## Step 8 — Close the console connection
+
+When you are signed in successfully, return to the OCI instance's **Console connection** page and delete the temporary console connection. This removes the console access link; it does not delete the server. Keep your private key safe. Keep the backup file on the server unless your administrator tells you it is no longer needed.
+
+## Help and official instructions
+
+If the screens do not match this guide, stop before changing anything and check the instructions for your exact Linux image:
 
 - [Oracle: Troubleshooting Instances Using Instance Console Connection](https://docs.oracle.com/en-us/iaas/Content/Compute/References/serialconsole.htm)
 - [Oracle: Troubleshooting the SSH Connection](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/troubleshooting-ssh-connection.htm)
 - [Oracle: Connecting to a Linux Instance](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/connect-to-linux-instance.htm)
-
-## Existing walkthrough screenshots
-
-The screenshots below are retained from the original lab for visual reference. Follow the written steps above if a screenshot does not match your OCI Console or image version.
-
-<img width="1872" height="832" alt="OCI console connection setup" src="https://github.com/user-attachments/assets/9a94cbe1-d0ee-4138-bccf-62a20452075f" />
-<img width="1535" height="615" alt="OCI console connection setup" src="https://github.com/user-attachments/assets/a4844a1d-dd06-4af0-84da-402713aea75e" />
-<img width="1902" height="862" alt="OCI console connection setup" src="https://github.com/user-attachments/assets/a673f71c-2eb3-42ce-b52e-e66d0526dffa" />
-<img width="1892" height="427" alt="OCI serial console" src="https://github.com/user-attachments/assets/af52556e-589b-49f8-a2d3-fe11a8f68af3" />
-<img width="1867" height="377" alt="OCI serial console" src="https://github.com/user-attachments/assets/1c432e98-7c44-62c4-aef9-8dd2134fae69" />
-<img width="892" height="367" alt="GRUB boot menu" src="https://github.com/user-attachments/assets/013f0689-149d-4459-8573-552c7f9a0a4b" />
-<img width="1145" height="492" alt="Oracle Linux maintenance shell" src="https://github.com/user-attachments/assets/1dd93064-bd22-49f8-86cb-a80f50093a52" />
-<img width="1225" height="701" alt="Remount root filesystem" src="https://github.com/user-attachments/assets/738f204a-95a8-492a-bfa6-7e0422ee0068" />
-<img width="533" height="200" alt="Back up authorized keys" src="https://github.com/user-attachments/assets/91c06976-8eb6-4fe2-a751-d97997ca186f" />
-<img width="892" height="437" alt="Authorized keys directory" src="https://github.com/user-attachments/assets/9dca1176-2798-4f51-9d6e-be2c4ef7b0e8" />
-<img width="1912" height="302" alt="Add the replacement public key" src="https://github.com/user-attachments/assets/1852541e-0344-4e84-af8d-c5bd27f078a9" />
-<img width="927" height="311" alt="Add the replacement public key" src="https://github.com/user-attachments/assets/2ce33af8-570e-498c-a655-cef91118d4a1" />
-<img width="1497" height="442" alt="Verify SSH connection" src="https://github.com/user-attachments/assets/51057ea9-c162-4f3f-806a-5250b8335b68" />
